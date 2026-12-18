@@ -1,0 +1,8 @@
+# Supabase local configuration
+project_id = "silora"
+
+[db]
+major_version = 17
+
+[storage]
+enabled = true

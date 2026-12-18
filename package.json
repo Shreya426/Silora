@@ -1,0 +1,13 @@
+{
+  "name": "silora",
+  "private": true,
+  "scripts": {
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:api": "cd services/api && .venv\\Scripts\\python.exe -m uvicorn app.main:app --reload",
+    "test:web": "npm --prefix apps/web test",
+    "test:api": "cd services/api && .venv\\Scripts\\python.exe -m pytest"
+  },
+  "devDependencies": {
+    "supabase": "^3.7.0"
+  }
+}

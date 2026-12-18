@@ -1,0 +1,20 @@
+flowchart LR
+ U[User] --> WEB[Next.js App Router<br/>Dashboard and product modules]
+ WEB -->|Supabase SSR session| AUTH[Supabase Auth]
+ WEB -->|bearer JWT| API[FastAPI API<br/>auth, validation, orchestration]
+ API --> AUTHZ[JWT verification + workspace membership]
+ AUTHZ --> DB[(Supabase PostgreSQL<br/>RLS + provenance)]
+ API --> STORE[Private Supabase Storage]
+ API --> DOC[Document Intelligence<br/>classification and extraction]
+ DOC --> AI[AI orchestration<br/>bounded investigation agents]
+ AI --> GROQ[Groq provider adapter]
+ DOC --> FACT[Validated facts + source locators]
+ FACT --> DB
+ API --> TX[Transaction Management]
+ TX --> REC[Deterministic Reconciliation]
+ REC --> EVID[Evidence Intelligence<br/>support/conflict/missing links]
+ EVID --> DB
+ EVID --> REPORT[Reports and Insights]
+ REPORT --> DB
+ WEB --> CASES[Case Management]
+ WEB --> SETTINGS[Workspace Settings]
