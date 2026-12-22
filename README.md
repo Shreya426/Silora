@@ -1,52 +1,66 @@
 # Silora
 
-**Trace an outstanding invoice from the original document to the decision that changed its balance.**
+### Financial intelligence that goes beyond transaction matching.
 
-Silora helps Indian MSMEs, suppliers and accounts teams investigate payment discrepancies. A bank transfer may cover several invoices, a reversal can reopen a balance, and a matching amount alone cannot establish which invoice a buyer paid. Silora brings the supporting records, calculations and reviewer decisions together in one workspace.
+Silora helps Indian MSMEs investigate payment discrepancies. It connects invoices, bank transactions and counterparty histories so teams can trace an open balance to its source, use AI to investigate gaps and review proposed allocations.
 
-### A payment that looks like a match
+### When a matching payment isn't proof of settlement
 
-In the fictional Sahya case study, Kaveri Pumps owes **₹4,80,000** on invoice **INV-241**. Two confirmed payments total ₹2,80,000. A ₹20,000 credit note brings the outstanding balance to **₹1,80,000**.
-
-Another transfer matches that amount but lacks the invoice reference. Silora shows it as a candidate and keeps the balance open. A reviewer can inspect the bank entry, request remittance advice and decide whether to allocate the payment. The case study is read-only.
+In the fictional, read-only case study, Kaveri Pumps owes **₹1,80,000** on invoice **INV-241**. A transfer matches the balance but lacks the invoice reference, so Silora flags it for review and keeps the balance open.
 
 [Local setup](docs/development.md) · [System design](docs/architecture/system-design.md) · [Security](docs/architecture/security.md) · [Railway deployment](docs/railway.md)
 
-## From evidence to a decision
+## One connected platform. Multiple layers of financial intelligence.
 
-| Task | What Silora does |
+| Capability | What you can do |
 | --- | --- |
-| Review documents | Validates uploads, queues processing and links extracted fields to source locations. Reviewers can correct or reject values while retaining earlier versions. Upload and conversion support differ by format. |
-| Protect sensitive information | Runs local privacy checks and produces restricted and redacted views. Access depends on workspace membership and permissions. |
-| Reconcile transactions | Compares invoices, payments, returns, fees and adjustments. Deterministic calculations use confirmed allocations. Suggested or rejected links do not change the balance. |
-| Examine financial activity | Shows dated receipts, invoice exposure, counterparty histories and outstanding amounts. Exceptions identify records worth investigating without implying misconduct. |
-| Explore relationships | The evidence graph distinguishes confirmed and candidate links. Follow a connection back to the records behind it. |
-| Investigate and report | Ask the assistant about a balance or open invoices, inspect citations and review proposed allocations. The notebook records findings, unresolved questions and decisions for export. Financial changes require explicit approval. |
+| **Document intelligence** | Check extracted fields against their source documents. |
+| **Privacy and governance** | Review redactions and trace corrections over time. |
+| **Transaction reconciliation** | Recalculate balances after instalments, reversals and credit notes. |
+| **Financial intelligence** | Identify outstanding amounts and unusual payment patterns. |
+| **Counterparty intelligence** | Review each customer’s or supplier’s invoices, payments and adjustments together. |
+| **Evidence graph** | Trace confirmed and suggested relationships back to supporting records. |
+| **AI-assisted investigations** | Ask about a discrepancy and inspect the cited evidence. |
+| **Investigation reporting** | Export findings, unresolved questions and reviewer decisions. |
+
+### What makes Silora different?
+
+Reviewers can follow an exception from a counterparty’s payment history to the original bank entry, see why the match is uncertain and decide whether to approve it.
 
 ## Architecture
 
-Silora is a modular monolith. The API and processing worker share Python domain code and run as separate processes. The browser never needs privileged Storage or database credentials.
+Silora is a **modular monolith**. The FastAPI backend and isolated document worker share Python domain logic and run as separate processes.
 
 ```mermaid
-flowchart LR
-  Web["Next.js web app"] -->|Sign in| Auth["Supabase Auth"]
-  Web -->|Bearer token| API["FastAPI routes and authorization"]
-  API -->|Verify signing keys| Auth
-  API --> Domain["Case, reconciliation and investigation services"]
-  Domain --> Repo["Repositories"]
-  Repo --> DB[("PostgreSQL with RLS")]
-  API -->|Authorized file operations| Storage["Private Supabase Storage"]
-  Worker["Document worker"] -->|Claim jobs and publish results| DB
-  Worker -->|Lease and private socket| Broker["Storage broker"]
-  Broker -->|Verify lease| DB
-  Broker -->|Read original| Storage
-  Worker -->|Isolated process| Converter["Document conversion and OCR"]
+flowchart TD
+    Web["Next.js · React · TypeScript"] -->|Sign in| Auth["Supabase Auth"]
+    Web -->|Bearer token| API["FastAPI · Authorization"]
+    API -->|Verify signing keys| Auth
+    API --> Domain["Domain services"]
+    Domain --> Docs["Document intelligence"]
+    Domain --> Finance["Reconciliation and counterparty analysis"]
+    Domain --> Investigation["LangGraph investigations"]
+    Domain --> Repo["Repositories"]
+    Repo --> DB[("Supabase PostgreSQL · Row-level security")]
+    API --> Storage["Private Supabase Storage"]
+    Worker["Document worker"] -->|Claim jobs and save results| DB
+    Worker --> Converter["Isolated conversion and OCR"]
+    Worker -->|Private socket| Broker["Storage broker"]
+    Broker -->|Verify lease| DB
+    Broker -->|Read originals| Storage
 ```
 
-- **Web** uses Next.js, React and TypeScript for sessions, case navigation, evidence review and typed API requests.
-- **API** uses FastAPI, Python 3.12 and Pydantic. Routes check identity and access. Domain services own the financial rules. Repositories handle persistence.
-- **Processing** uses PostgreSQL-backed jobs, an isolated converter, Docling Parse and Tesseract. Presidio and spaCy support local privacy processing. NetworkX supports evidence analysis.
-- **Investigations** use LangGraph to coordinate bounded retrieval, reasoning and validation. The case workflow uses local evidence. The optional development Groq adapter operates on fixed fictional packets. It does not send customer cases for inference or determine financial outcomes. See [the inference decision](docs/decisions/ADR-012-investigation-inference.md).
+LangGraph coordinates evidence retrieval and investigation steps. Case investigations use local evidence. The optional [Groq development adapter](docs/decisions/ADR-012-investigation-inference.md) uses only fixed synthetic evidence. The backend calculates balances, and only authorized reviewers can approve proposed allocations.
+
+See the [system design](docs/architecture/system-design.md) for implementation details.
+
+## Engineering principles
+
+- **Traceability** — Link extracted fields and findings to their sources.
+- **Financial correctness** — Calculate balances from confirmed allocations and adjustments.
+- **Explicit uncertainty** — Separate suggested links from verified facts and flag missing evidence.
+- **Privacy** — Restrict access to originals and redact sensitive information.
+- **Human oversight** — Require authorization and record reviewer decisions.
 
 ## Repository map
 
