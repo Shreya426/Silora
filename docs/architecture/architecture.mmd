@@ -3,18 +3,57 @@ flowchart LR
  WEB -->|Supabase SSR session| AUTH[Supabase Auth]
  WEB -->|bearer JWT| API[FastAPI API<br/>auth, validation, orchestration]
  API --> AUTHZ[JWT verification + workspace membership]
+ WEB -->|Own profile via caller RLS| DB
  AUTHZ --> DB[(Supabase PostgreSQL<br/>RLS + provenance)]
- API --> STORE[Private Supabase Storage]
- API --> DOC[Document Intelligence<br/>classification and extraction]
- DOC --> AI[AI orchestration<br/>bounded investigation agents]
- AI --> GROQ[Groq provider adapter]
- DOC --> FACT[Validated facts + source locators]
+ AUTHZ --> FILES[Original validation and integrity checks]
+ FILES --> STORE[Private Supabase Storage]
+ AUTHZ -->|enqueue, status, cancel| DB
+ DB -->|lease and scoped input| WORKER[Python document worker]
+ WORKER -->|live lease over private socket| BROKER[Storage broker]
+ BROKER -->|verify original| STORE
+ BROKER -->|check lease| DB
+ AUTHZ -->|versioned review and corrections| DB
+ WORKER --> DOC[Isolated converter<br/>Docling Parse and Tesseract]
+ DOC --> RULES[Category rules and typed validation]
+ AUTHZ --> AI[LangGraph case investigation]
+ REC --> AI
+ FIND --> AI
+ AI --> VALID[Canonical claims and citations]
+ VALID --> DB
+ VALID --> REPORT
+ SYNTH[Offline fictional examples only] --> GROQ[Groq adapter]
+ GROQ --> PLAN[Constrained review suggestions]
+ PLAN -.-> AI
+ RULES --> GOV[Local governance<br/>Presidio and spaCy]
+ GOV --> DERIVED[Protected preview and canonical values<br/>Entity observations]
+ DERIVED --> DB
+ AUTHZ -->|audited review and decisions| DB
+ RULES --> FACT[Validated facts + source locators]
  FACT --> DB
- API --> TX[Transaction Management]
- TX --> REC[Deterministic Reconciliation]
- REC --> EVID[Evidence Intelligence<br/>support/conflict/missing links]
+ WORKER --> GOV[Presidio and canonical fields]
+ DB -->|correction lease| GOV
+ GOV -->|versioned snapshots| DB
+ AUTHZ --> TX[Confirmed case evidence]
+ DB -->|latest revisions and pair decisions| TX
+ TX --> MATCH[Exact evidence rules and conflicts]
+ MATCH --> REVIEW[Reviewer allocations and findings]
+ REVIEW --> REC[Decimal settlement replay]
+ REC -->|locked immutable version| DB
+ REC --> INT[Versioned analysis input]
+ AUTHZ --> INT
+ DB -->|reviewed identity and account bindings| INT
+ INT --> EVID[NetworkX evidence graph]
+ INT --> STATS[Windowed Decimal rules]
+ STATS --> FIND[Findings and indicators]
+ EVID --> FIND
+ FIND -->|immutable runs and decisions| DB
+ FIND -->|restricted case API| EXPLORER[Interactive SVG explorer]
  EVID --> DB
- EVID --> REPORT[Reports and Insights]
- REPORT --> DB
- WEB --> CASES[Case Management]
- WEB --> SETTINGS[Workspace Settings]
+ REPORT[Private investigation report]
+ API --> OBS[Structured timing and error references]
+ OBS -->|bounded delivery| LOG[Private error table]
+ DB -->|verified identities and worker failures| LOG
+ AUTHZ --> CASES[Cases, activity and dashboard]
+ AUTHZ --> SETTINGS[Workspaces and members]
+ CASES --> DB
+ SETTINGS --> DB

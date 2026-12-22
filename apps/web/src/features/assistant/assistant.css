@@ -1,0 +1,198 @@
+.ai-launch {
+  position: fixed;
+  bottom: 20px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 19px;
+  background: #0d4844;
+  color: white;
+  font-weight: 650;
+  border-radius: 26px;
+  box-shadow: 0 6px 18px #09272438;
+  z-index: 8;
+}
+.ai-launch svg,
+.copilot header b svg {
+  color: #93efcf;
+}
+.copilot:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(446px, 100%);
+  z-index: 20;
+  background: white;
+  box-shadow: -10px 0 48px #122c421c;
+  border-left: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.copilot.expanded {
+  width: min(900px, 100%);
+}
+.copilot header,
+.copilot header b,
+.ai-input,
+.ai-prompts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.copilot header {
+  padding: 17px 20px;
+  background: #0d3334;
+  color: white;
+}
+.copilot header b {
+  color: white;
+  font-size: 18px;
+  margin-right: auto;
+}
+.copilot header button svg {
+  width: 19px;
+}
+.ai-context,
+.copilot form {
+  padding: 16px 20px;
+  background: #f6f9fa;
+  border-block: 1px solid var(--border);
+}
+.ai-context small {
+  margin-top: 4px;
+}
+.ai-thread {
+  overflow: auto;
+  flex: 1;
+  padding: 22px;
+  overscroll-behavior: contain;
+}
+.ai-thread article {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.ai-thread p {
+  line-height: 1.65;
+}
+.ai-question {
+  justify-self: end;
+  border-radius: 14px 14px 2px 14px;
+  padding: 11px 15px;
+  background: #e6f4ef;
+  color: #124a45;
+}
+.ai-prompts {
+  overflow: auto;
+  padding-bottom: 11px;
+}
+.ai-prompts button {
+  border-radius: 20px;
+  white-space: nowrap;
+  font-size: 12px;
+  background: white;
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  color: #11564b;
+}
+.ai-input textarea {
+  flex: 1;
+  resize: none;
+}
+.ai-input button {
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  padding: 9px;
+}
+.ai-result,
+.ai-proposal {
+  display: grid;
+  gap: 10px;
+}
+.ai-result .row {
+  border-bottom: 1px solid #e8eef3;
+  padding-block: 6px;
+  font-size: 13px;
+}
+.ai-result h4 {
+  margin-top: 10px;
+  font-weight: 650;
+}
+.ai-source {
+  display: block;
+  text-align: left;
+  padding: 9px 12px;
+  background: #eff5ff;
+  color: #254f88;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.ai-proposal {
+  border: 1px solid #f2d2a4;
+  background: #fff8ec;
+  padding: 14px;
+  border-radius: 12px;
+}
+.drill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+}
+.drill svg {
+  margin-top: 13px;
+}
+.stats .total .drill strong {
+  color: white;
+}
+.study .drill:hover strong {
+  text-decoration: underline;
+}
+.shell .main {
+  padding-bottom: 90px;
+}
+@media (min-width: 1250px) {
+  body:has(.copilot:not([hidden], .expanded)) .shell {
+    margin-right: 446px;
+    grid-template-columns: 195px minmax(0, 1fr);
+  }
+  body:has(.copilot:not([hidden], .expanded)) .shell.compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body:has(.copilot:not([hidden]))
+    .shell
+    :is(.split, .dashboard-grid, .intro-guide) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body:has(.copilot:not([hidden])) .shell .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .ai-launch {
+    right: 12px;
+    bottom: 12px;
+    font-size: 12px;
+  }
+  .copilot form {
+    padding: 12px;
+  }
+  .ai-thread {
+    padding: 16px;
+  }
+  .shell.study .collapse-nav {
+    display: none;
+  }
+}
+
+.copilot .ai-result .form-grid {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 12px;
+}
+.copilot .ai-result .form-grid label {
+  min-width: 0;
+}

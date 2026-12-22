@@ -1,6 +1,6 @@
 # Development checks
 
-Run from the repository root after following the [setup guide](../README.md). The apps have independent dependency trees. npm ci uses the web lockfile. The API requirements pin the tested direct dependencies.
+Run from the repository root after following the [setup guide](../README.md). The apps have independent dependency trees. Run npm ci separately at the root and in apps/web. The API pyproject pins direct dependencies.
 
 ## Web
 
@@ -14,7 +14,7 @@ $env:PLAYWRIGHT_CHANNEL = "msedge"
 npm.cmd run test:e2e
 ```
 
-Playwright starts Next.js or reuses localhost:3000. Without Edge, remove the channel override and install Chromium with `npx.cmd playwright install chromium`. Run `npm.cmd run format` to apply Prettier. Add UI components from this directory with `npx.cmd shadcn add button` when needed.
+Playwright starts a separate Next.js instance at 127.0.0.1:3301 with synthetic Auth on port 55439. Keep both ports free. It never uses hosted credentials. Without Edge, remove the channel override and install Chromium with `npx.cmd playwright install chromium`. Run `npm.cmd run format` to apply Prettier. Add UI components from this directory with `npx.cmd shadcn add button` when needed.
 
 ## API
 
@@ -29,7 +29,7 @@ Set-Location services\api
 
 ## Optional OCR installation
 
-The Python requirements install pytesseract, a wrapper. For future OCR work, install the Windows Tesseract executable separately, select the language data you need and add its installation directory to your user PATH. Open a new PowerShell and run:
+The isolated converter invokes Tesseract directly. For local OCR, install the Windows Tesseract executable separately, select the language data you need and add its installation directory to your user PATH. Open a new PowerShell and run:
 
 ```powershell
 winget search Tesseract
@@ -40,5 +40,6 @@ tesseract --version
 tesseract --list-langs
 ```
 
-The PATH command affects only the current shell. PDF dependencies are PyMuPDF and pdfplumber. DOCX uses python-docx, Excel uses openpyxl and CSV uses Python's built-in csv module. No parser runs during startup.
+The PATH command affects only the current shell. See the [worker runbook](document-worker.md) for the converter environment and native tests. No parser runs during startup.
 
+See [Phase 3 verification](investigations.md#verification) for SQL replay, browser authentication and the hosted synthetic journey.

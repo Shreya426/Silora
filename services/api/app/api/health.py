@@ -1,6 +1,6 @@
 from typing import Literal
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
 router = APIRouter()
@@ -12,5 +12,15 @@ class Health(BaseModel):
 
 
 @router.get("/health")
-def health() -> Health:
+async def health() -> Health:
+    return Health()
+
+
+@router.get("/ready")
+async def ready(request: Request) -> Health:
+    if (
+        not request.app.state.auth.publishable_key
+        or not await request.app.state.diagnostics.ready()
+    ):
+        raise HTTPException(503, "Unavailable")
     return Health()

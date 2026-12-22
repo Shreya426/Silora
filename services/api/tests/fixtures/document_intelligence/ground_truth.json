@@ -1,0 +1,418 @@
+{
+  "invoice.pdf": {
+    "category": "invoice",
+    "pages": 2,
+    "anchors": [
+      [
+        1,
+        "INV-001"
+      ],
+      [
+        2,
+        "INR 11,800"
+      ]
+    ],
+    "rows": [
+      [
+        "Paper",
+        "2",
+        "3000",
+        "6000"
+      ],
+      [
+        "Ink",
+        "1",
+        "4000",
+        "4000"
+      ]
+    ],
+    "ocr_pages": [],
+    "values": {
+      "invoice.invoice_number": "INV-001",
+      "invoice.invoice_date": "2026-12-15",
+      "invoice.seller": "ABC Traders",
+      "invoice.buyer": "Example Stores",
+      "invoice.gstin": "27ABCDE1234F1Z5",
+      "invoice.currency": "INR",
+      "invoice.subtotal": "10000",
+      "invoice.cgst": "900",
+      "invoice.sgst": "900",
+      "invoice.total": "11800",
+      "invoice.due_date": "2026-12-30"
+    }
+  },
+  "statement.pdf": {
+    "category": "bank_statement",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "Sample Bank"
+      ],
+      [
+        1,
+        "REF456"
+      ]
+    ],
+    "rows": [
+      [
+        "14/12/2026",
+        "Supplies",
+        "REF123",
+        "1200",
+        "0",
+        "8000"
+      ],
+      [
+        "15/12/2026",
+        "Transfer",
+        "REF456",
+        "0",
+        "500",
+        "8500"
+      ]
+    ],
+    "ocr_pages": [],
+    "values": {
+      "bank_statement.account_holder": "Test Retail",
+      "bank_statement.bank_name": "Sample Bank",
+      "bank_statement.period": "December 2026",
+      "bank_statement.currency": "INR"
+    }
+  },
+  "receipt.pdf": {
+    "category": "receipt",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "R-202"
+      ],
+      [
+        1,
+        "UPI"
+      ]
+    ],
+    "rows": [],
+    "ocr_pages": [],
+    "values": {
+      "receipt.receipt_number": "R-202",
+      "receipt.payment_date": "2026-12-14",
+      "receipt.recipient": "Demo Shop",
+      "receipt.payment_method": "UPI",
+      "receipt.reference": "RX123",
+      "receipt.amount": "750.50"
+    }
+  },
+  "order.pdf": {
+    "category": "purchase_order",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "PO-109"
+      ],
+      [
+        1,
+        "INR 120"
+      ]
+    ],
+    "rows": [
+      [
+        "Pens",
+        "12",
+        "10",
+        "120"
+      ]
+    ],
+    "ocr_pages": [],
+    "values": {
+      "purchase_order.order_number": "PO-109",
+      "purchase_order.order_date": "2026-12-01",
+      "purchase_order.seller": "Example Suppliers",
+      "purchase_order.buyer": "Demo Buyer",
+      "purchase_order.total": "120"
+    }
+  },
+  "delivery.pdf": {
+    "category": "delivery_challan",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "DC-103"
+      ],
+      [
+        1,
+        "Demo Buyer"
+      ]
+    ],
+    "rows": [
+      [
+        "Pens",
+        "12"
+      ]
+    ],
+    "ocr_pages": [],
+    "values": {
+      "delivery_challan.challan_number": "DC-103",
+      "delivery_challan.dispatch_date": "2026-12-10",
+      "delivery_challan.recipient": "Demo Buyer",
+      "delivery_challan.order_reference": "PO-109"
+    }
+  },
+  "credit.pdf": {
+    "category": "credit_note",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "CN-24"
+      ],
+      [
+        1,
+        "Return"
+      ]
+    ],
+    "rows": [],
+    "ocr_pages": [],
+    "values": {
+      "credit_note.note_number": "CN-24",
+      "credit_note.issue_date": "2026-12-16",
+      "credit_note.invoice_reference": "INV-001",
+      "credit_note.reason": "Return",
+      "credit_note.total": "100.00"
+    }
+  },
+  "debit.pdf": {
+    "category": "debit_note",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "DN-88"
+      ],
+      [
+        1,
+        "118.00"
+      ]
+    ],
+    "rows": [],
+    "ocr_pages": [],
+    "values": {
+      "debit_note.note_number": "DN-88",
+      "debit_note.issue_date": "2026-12-17",
+      "debit_note.invoice_reference": "INV-001",
+      "debit_note.tax": "18",
+      "debit_note.total": "118.00"
+    }
+  },
+  "transfer.pdf": {
+    "category": "payment_proof",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "UTR-123"
+      ],
+      [
+        1,
+        "NEFT"
+      ]
+    ],
+    "rows": [],
+    "ocr_pages": [],
+    "values": {
+      "payment_proof.reference": "UTR-123",
+      "payment_proof.channel": "NEFT",
+      "payment_proof.payment_date": "2026-12-18",
+      "payment_proof.payer": "Sample Company",
+      "payment_proof.recipient": "Example Supplies",
+      "payment_proof.amount": "510"
+    }
+  },
+  "contract.pdf": {
+    "category": "contract",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "Demo Buyer"
+      ],
+      [
+        1,
+        "Delivery within ten days"
+      ]
+    ],
+    "rows": [],
+    "ocr_pages": [],
+    "values": {
+      "contract.effective_date": "2026-12-01"
+    }
+  },
+  "missing.pdf": {
+    "category": "invoice",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "INV-009"
+      ],
+      [
+        1,
+        "Example Vendor"
+      ]
+    ],
+    "rows": [],
+    "ocr_pages": [],
+    "values": {
+      "invoice.invoice_number": "INV-009",
+      "invoice.seller": "Example Vendor"
+    }
+  },
+  "ambiguous.pdf": {
+    "category": "ambiguous",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "INVOICE"
+      ],
+      [
+        1,
+        "PURCHASE ORDER"
+      ]
+    ],
+    "rows": [],
+    "ocr_pages": [],
+    "values": {}
+  },
+  "unknown.pdf": {
+    "category": "unknown",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "Warehouse diary"
+      ],
+      [
+        1,
+        "Blue boxes"
+      ]
+    ],
+    "rows": [],
+    "ocr_pages": [],
+    "values": {}
+  },
+  "invalid.pdf": {
+    "category": "invoice",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "31-02-2026"
+      ],
+      [
+        1,
+        "12,34.100"
+      ]
+    ],
+    "rows": [],
+    "ocr_pages": [],
+    "values": {
+      "invoice.invoice_number": "INV-123"
+    }
+  },
+  "scan.pdf": {
+    "category": "invoice",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "INV-802"
+      ],
+      [
+        1,
+        "INR 4500"
+      ]
+    ],
+    "rows": [],
+    "ocr_pages": [
+      1
+    ],
+    "values": {
+      "invoice.invoice_number": "INV-802",
+      "invoice.invoice_date": "2026-12-21",
+      "invoice.seller": "Sample Paper",
+      "invoice.total": "4500"
+    }
+  },
+  "rotated.png": {
+    "category": "receipt",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "R-504"
+      ],
+      [
+        1,
+        "INR 100"
+      ]
+    ],
+    "rows": [],
+    "ocr_pages": [
+      1
+    ],
+    "values": {
+      "receipt.receipt_number": "R-504",
+      "receipt.amount": "100"
+    }
+  },
+  "poor.jpg": {
+    "category": "invoice",
+    "pages": 1,
+    "anchors": [
+      [
+        1,
+        "INV-302"
+      ],
+      [
+        1,
+        "INR 1250"
+      ]
+    ],
+    "rows": [],
+    "ocr_pages": [
+      1
+    ],
+    "values": {
+      "invoice.invoice_number": "INV-302",
+      "invoice.total": "1250"
+    }
+  },
+  "mixed.pdf": {
+    "category": "invoice",
+    "pages": 2,
+    "anchors": [
+      [
+        1,
+        "INV-225"
+      ],
+      [
+        2,
+        "INR 1199"
+      ]
+    ],
+    "rows": [],
+    "ocr_pages": [
+      2
+    ],
+    "values": {
+      "invoice.invoice_number": "INV-225",
+      "invoice.seller": "Paper Store",
+      "invoice.invoice_date": "2026-12-15",
+      "invoice.total": "1199"
+    }
+  }
+}

@@ -1,4 +1,6 @@
 import "./globals.css";
+import "./product.css";
+import "./experience.css";
 export const metadata = { title: "Silora" };
 export default function RootLayout({
   children,

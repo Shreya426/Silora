@@ -1,0 +1,7 @@
+# ADR · Reviewed case reconciliation
+
+FastAPI derives a bounded case projection using deterministic Python. Only a latest, explicitly confirmed extraction with ready governance is eligible. Case source revisions include field reviews, governance and explicit pair decisions. A changed source set invalidates the whole active projection conservatively. A reviewer must start a fresh version to reuse changed evidence. Original files and historic decisions stay intact.
+
+Record identity is extraction UUID plus statement row or document marker. Every financial field points to an immutable fact and optional correction revision. An invoice, a payment event, evidence of the same payment, an adjustment and a return are distinct. Orders, agreements and dispatch records can supply context only. An exact reference is evidence, never authority to post. Candidate generation and human allocation are independent.
+
+Persist a private append-only case version, with the command, input digest, actor and deterministic projection. Existing public transactions and discrepancies are mutable and lack source revisions. They cannot safely represent reviewer-only projections and remain untouched. Read through user JWT RPCs. A narrowly scoped server write RPC rechecks active membership, case and source under locks. No client-supplied totals or direct writes. No new queue or external calls. Reject oversized cases explicitly. There is no exchange-rate service.

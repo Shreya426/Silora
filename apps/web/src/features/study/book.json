@@ -1,0 +1,793 @@
+{
+  "summary": {
+    "disputed": "245000",
+    "settled": 2,
+    "pending": 1
+  },
+  "reviews": {
+    "INV-241": {
+      "priority": "High",
+      "objective": "Verify settlement of INV-241 for Kaveri Pumps",
+      "question": "Can the unallocated transfer be linked to this invoice?",
+      "decision": "Keep the transfer unallocated until its invoice reference is verified.",
+      "evidence": "Remittance advice missing",
+      "citations": [
+        "INV-241",
+        "PAY-241-1",
+        "PAY-241-2",
+        "CRE-241-3",
+        "CAN-241-4"
+      ],
+      "reviewed": 12
+    },
+    "INV-242": {
+      "priority": "High",
+      "objective": "Verify settlement of INV-242 for Deccan Drives",
+      "question": "Did the reversal reopen the balance?",
+      "decision": "Reopen the returned portion of the payment.",
+      "evidence": "Reversal advice required",
+      "citations": ["INV-242", "PAY-242-1", "REV-242-2"],
+      "reviewed": 10
+    },
+    "INV-243": {
+      "priority": "Closed",
+      "objective": "Verify settlement of INV-243 for Malnad Works",
+      "question": "Which records support the current balance?",
+      "decision": "Close the invoice with its confirmed receipt.",
+      "evidence": "Receipt linked",
+      "citations": ["INV-243", "PAY-243-1"],
+      "reviewed": 6
+    },
+    "INV-244": {
+      "priority": "Normal",
+      "objective": "Verify settlement of INV-244 for Nila Tools",
+      "question": "Which records support the current balance?",
+      "decision": "Leave the outstanding amount open.",
+      "evidence": "Follow-up required",
+      "citations": ["INV-244", "PAY-244-1", "DEB-244-2"],
+      "reviewed": 11
+    },
+    "INV-245": {
+      "priority": "Closed",
+      "objective": "Verify settlement of INV-245 for Kaveri Pumps",
+      "question": "Which records support the current balance?",
+      "decision": "Close the invoice with its confirmed receipt.",
+      "evidence": "Receipt linked",
+      "citations": ["INV-245", "PAY-245-1"],
+      "reviewed": 14
+    },
+    "INV-246": {
+      "priority": "Normal",
+      "objective": "Verify settlement of INV-246 for Arka Castings",
+      "question": "Which records support the current balance?",
+      "decision": "Leave the outstanding amount open.",
+      "evidence": "Receipt missing",
+      "citations": ["INV-246"],
+      "reviewed": 6
+    }
+  },
+  "sources": {
+    "INV-241": {
+      "location": "INV-241.pdf \u00b7 page 1",
+      "validation": "Amount and reference present.",
+      "privacy": "Business fields only",
+      "direction": "Non-cash entry"
+    },
+    "PAY-241-1": {
+      "location": "December bank statement \u00b7 entry PAY-241-1",
+      "validation": "Amount and reference present.",
+      "privacy": "Account identifiers withheld",
+      "direction": "Incoming receipt"
+    },
+    "PAY-241-2": {
+      "location": "December bank statement \u00b7 entry PAY-241-2",
+      "validation": "Amount and reference present.",
+      "privacy": "Account identifiers withheld",
+      "direction": "Incoming receipt"
+    },
+    "CRE-241-3": {
+      "location": "CRE-241-3.pdf \u00b7 page 1",
+      "validation": "Amount and reference present.",
+      "privacy": "Business fields only",
+      "direction": "Non-cash entry"
+    },
+    "CAN-241-4": {
+      "location": "December bank statement \u00b7 entry CAN-241-4",
+      "validation": "Missing invoice reference. Allocation withheld.",
+      "privacy": "Account identifiers withheld",
+      "direction": "Incoming receipt"
+    },
+    "INV-242": {
+      "location": "INV-242.pdf \u00b7 page 1",
+      "validation": "Amount and reference present.",
+      "privacy": "Business fields only",
+      "direction": "Non-cash entry"
+    },
+    "PAY-242-1": {
+      "location": "December bank statement \u00b7 entry PAY-242-1",
+      "validation": "Amount and reference present.",
+      "privacy": "Account identifiers withheld",
+      "direction": "Incoming receipt"
+    },
+    "REV-242-2": {
+      "location": "December bank statement \u00b7 entry REV-242-2",
+      "validation": "Return linked to the original receipt.",
+      "privacy": "Account identifiers withheld",
+      "direction": "Outgoing return"
+    },
+    "INV-243": {
+      "location": "INV-243.pdf \u00b7 page 1",
+      "validation": "Amount and reference present.",
+      "privacy": "Business fields only",
+      "direction": "Non-cash entry"
+    },
+    "PAY-243-1": {
+      "location": "December bank statement \u00b7 entry PAY-243-1",
+      "validation": "Amount and reference present.",
+      "privacy": "Account identifiers withheld",
+      "direction": "Incoming receipt"
+    },
+    "INV-244": {
+      "location": "INV-244.pdf \u00b7 page 1",
+      "validation": "Amount and reference present.",
+      "privacy": "Business fields only",
+      "direction": "Non-cash entry"
+    },
+    "PAY-244-1": {
+      "location": "December bank statement \u00b7 entry PAY-244-1",
+      "validation": "Amount and reference present.",
+      "privacy": "Account identifiers withheld",
+      "direction": "Incoming receipt"
+    },
+    "DEB-244-2": {
+      "location": "DEB-244-2.pdf \u00b7 page 1",
+      "validation": "Amount and reference present.",
+      "privacy": "Business fields only",
+      "direction": "Non-cash entry"
+    },
+    "INV-245": {
+      "location": "INV-245.pdf \u00b7 page 1",
+      "validation": "Amount and reference present.",
+      "privacy": "Business fields only",
+      "direction": "Non-cash entry"
+    },
+    "PAY-245-1": {
+      "location": "December bank statement \u00b7 entry PAY-245-1",
+      "validation": "Amount and reference present.",
+      "privacy": "Account identifiers withheld",
+      "direction": "Incoming receipt"
+    },
+    "INV-246": {
+      "location": "INV-246.pdf \u00b7 page 1",
+      "validation": "Amount and reference present.",
+      "privacy": "Business fields only",
+      "direction": "Non-cash entry"
+    }
+  },
+  "issuer": "Sahya Industrial Supplies",
+  "path": ["PAY-241-1", "INV-241", "Kaveri Pumps", "INV-245", "PAY-245-1"],
+  "cases": [
+    {
+      "id": "INV-241",
+      "buyer": "Kaveri Pumps",
+      "gross": 480000,
+      "action": "Request remittance advice for the transfer without an invoice reference.",
+      "record": "INV-241",
+      "status": "partially_settled",
+      "paid": "280000",
+      "returned": "0",
+      "adjustments": "-20000",
+      "fees": "0",
+      "remaining": "180000"
+    },
+    {
+      "id": "INV-242",
+      "buyer": "Deccan Drives",
+      "gross": 325000,
+      "action": "Request the bank reversal advice and reconcile the returned portion.",
+      "record": "INV-242",
+      "status": "partially_settled",
+      "paid": "325000",
+      "returned": "65000",
+      "adjustments": "0",
+      "fees": "0",
+      "remaining": "65000"
+    },
+    {
+      "id": "INV-243",
+      "buyer": "Malnad Works",
+      "gross": 235000,
+      "action": "Retain the transfer reference with the closed case.",
+      "record": "INV-243",
+      "status": "settled",
+      "paid": "235000",
+      "returned": "0",
+      "adjustments": "0",
+      "fees": "0",
+      "remaining": "0"
+    },
+    {
+      "id": "INV-244",
+      "buyer": "Nila Tools",
+      "gross": 195000,
+      "action": "Verify the freight adjustment against the purchase order.",
+      "record": "INV-244",
+      "status": "partially_settled",
+      "paid": "95000",
+      "returned": "0",
+      "adjustments": "5000",
+      "fees": "0",
+      "remaining": "105000"
+    },
+    {
+      "id": "INV-245",
+      "buyer": "Kaveri Pumps",
+      "gross": 315000,
+      "action": "Retain the confirmed allocation separately from the open invoice.",
+      "record": "INV-245",
+      "status": "settled",
+      "paid": "315000",
+      "returned": "0",
+      "adjustments": "0",
+      "fees": "0",
+      "remaining": "0"
+    },
+    {
+      "id": "INV-246",
+      "buyer": "Arka Castings",
+      "gross": 140000,
+      "action": "Request a bank statement covering the invoice period.",
+      "record": "INV-246",
+      "status": "unmatched",
+      "paid": "0",
+      "returned": "0",
+      "adjustments": "0",
+      "fees": "0",
+      "remaining": "140000"
+    }
+  ],
+  "rows": [
+    {
+      "id": "INV-241",
+      "invoice": "INV-241",
+      "buyer": "Kaveri Pumps",
+      "day": 1,
+      "kind": "invoice",
+      "amount": 480000,
+      "status": "Issued"
+    },
+    {
+      "id": "INV-242",
+      "invoice": "INV-242",
+      "buyer": "Deccan Drives",
+      "day": 2,
+      "kind": "invoice",
+      "amount": 325000,
+      "status": "Issued"
+    },
+    {
+      "id": "PAY-241-1",
+      "invoice": "INV-241",
+      "buyer": "Kaveri Pumps",
+      "day": 3,
+      "kind": "payment",
+      "amount": 160000,
+      "status": "Confirmed"
+    },
+    {
+      "id": "INV-243",
+      "invoice": "INV-243",
+      "buyer": "Malnad Works",
+      "day": 3,
+      "kind": "invoice",
+      "amount": 235000,
+      "status": "Issued"
+    },
+    {
+      "id": "INV-244",
+      "invoice": "INV-244",
+      "buyer": "Nila Tools",
+      "day": 4,
+      "kind": "invoice",
+      "amount": 195000,
+      "status": "Issued"
+    },
+    {
+      "id": "PAY-242-1",
+      "invoice": "INV-242",
+      "buyer": "Deccan Drives",
+      "day": 5,
+      "kind": "payment",
+      "amount": 325000,
+      "status": "Confirmed"
+    },
+    {
+      "id": "INV-245",
+      "invoice": "INV-245",
+      "buyer": "Kaveri Pumps",
+      "day": 5,
+      "kind": "invoice",
+      "amount": 315000,
+      "status": "Issued"
+    },
+    {
+      "id": "PAY-243-1",
+      "invoice": "INV-243",
+      "buyer": "Malnad Works",
+      "day": 6,
+      "kind": "payment",
+      "amount": 235000,
+      "status": "Confirmed"
+    },
+    {
+      "id": "INV-246",
+      "invoice": "INV-246",
+      "buyer": "Arka Castings",
+      "day": 6,
+      "kind": "invoice",
+      "amount": 140000,
+      "status": "Issued"
+    },
+    {
+      "id": "PAY-241-2",
+      "invoice": "INV-241",
+      "buyer": "Kaveri Pumps",
+      "day": 7,
+      "kind": "payment",
+      "amount": 120000,
+      "status": "Confirmed"
+    },
+    {
+      "id": "PAY-244-1",
+      "invoice": "INV-244",
+      "buyer": "Nila Tools",
+      "day": 8,
+      "kind": "payment",
+      "amount": 95000,
+      "status": "Confirmed"
+    },
+    {
+      "id": "CRE-241-3",
+      "invoice": "INV-241",
+      "buyer": "Kaveri Pumps",
+      "day": 9,
+      "kind": "credit_note",
+      "amount": 20000,
+      "status": "Confirmed"
+    },
+    {
+      "id": "REV-242-2",
+      "invoice": "INV-242",
+      "buyer": "Deccan Drives",
+      "day": 10,
+      "kind": "reversal",
+      "amount": 65000,
+      "status": "Confirmed"
+    },
+    {
+      "id": "DEB-244-2",
+      "invoice": "INV-244",
+      "buyer": "Nila Tools",
+      "day": 11,
+      "kind": "debit_note",
+      "amount": 5000,
+      "status": "Confirmed"
+    },
+    {
+      "id": "CAN-241-4",
+      "invoice": "INV-241",
+      "buyer": "Kaveri Pumps",
+      "day": 12,
+      "kind": "payment",
+      "amount": 180000,
+      "status": "Suggested"
+    },
+    {
+      "id": "PAY-245-1",
+      "invoice": "INV-245",
+      "buyer": "Kaveri Pumps",
+      "day": 14,
+      "kind": "payment",
+      "amount": 315000,
+      "status": "Confirmed"
+    }
+  ],
+  "totals": {
+    "gross": "1690000",
+    "paid": "1250000",
+    "returned": "65000",
+    "adjustments": "-15000",
+    "remaining": "490000"
+  },
+  "nodes": [
+    {
+      "id": "INV-241",
+      "label": "INV-241",
+      "kind": "invoice",
+      "records": [
+        "CAN-241-4",
+        "CRE-241-3",
+        "INV-241",
+        "PAY-241-1",
+        "PAY-241-2"
+      ],
+      "degree": 5,
+      "component": 0,
+      "centrality": 0.23809523809523808,
+      "bridge": null
+    },
+    {
+      "id": "Kaveri Pumps",
+      "label": "Kaveri Pumps",
+      "kind": "customer",
+      "records": ["INV-241", "INV-245"],
+      "degree": 2,
+      "component": 0,
+      "centrality": 0.09523809523809523,
+      "bridge": null
+    },
+    {
+      "id": "Sahya Industrial Supplies",
+      "label": "Sahya Industrial Supplies",
+      "kind": "supplier",
+      "records": [
+        "INV-241",
+        "INV-242",
+        "INV-243",
+        "INV-244",
+        "INV-245",
+        "INV-246"
+      ],
+      "degree": 6,
+      "component": 0,
+      "centrality": 0.2857142857142857,
+      "bridge": null
+    },
+    {
+      "id": "PAY-241-1",
+      "label": "PAY-241-1",
+      "kind": "payment",
+      "records": ["INV-241", "PAY-241-1"],
+      "degree": 1,
+      "component": 0,
+      "centrality": 0.047619047619047616,
+      "bridge": null
+    },
+    {
+      "id": "PAY-241-2",
+      "label": "PAY-241-2",
+      "kind": "payment",
+      "records": ["INV-241", "PAY-241-2"],
+      "degree": 1,
+      "component": 0,
+      "centrality": 0.047619047619047616,
+      "bridge": null
+    },
+    {
+      "id": "CRE-241-3",
+      "label": "CRE-241-3",
+      "kind": "adjustment",
+      "records": ["CRE-241-3", "INV-241"],
+      "degree": 1,
+      "component": 0,
+      "centrality": 0.047619047619047616,
+      "bridge": null
+    },
+    {
+      "id": "CAN-241-4",
+      "label": "CAN-241-4",
+      "kind": "payment",
+      "records": ["CAN-241-4", "INV-241"],
+      "degree": 0,
+      "component": 1,
+      "centrality": 0.0,
+      "bridge": null
+    },
+    {
+      "id": "INV-242",
+      "label": "INV-242",
+      "kind": "invoice",
+      "records": ["INV-242", "PAY-242-1", "REV-242-2"],
+      "degree": 4,
+      "component": 0,
+      "centrality": 0.19047619047619047,
+      "bridge": null
+    },
+    {
+      "id": "Deccan Drives",
+      "label": "Deccan Drives",
+      "kind": "customer",
+      "records": ["INV-242"],
+      "degree": 1,
+      "component": 0,
+      "centrality": 0.047619047619047616,
+      "bridge": null
+    },
+    {
+      "id": "PAY-242-1",
+      "label": "PAY-242-1",
+      "kind": "payment",
+      "records": ["INV-242", "PAY-242-1"],
+      "degree": 1,
+      "component": 0,
+      "centrality": 0.047619047619047616,
+      "bridge": null
+    },
+    {
+      "id": "REV-242-2",
+      "label": "REV-242-2",
+      "kind": "adjustment",
+      "records": ["INV-242", "REV-242-2"],
+      "degree": 1,
+      "component": 0,
+      "centrality": 0.047619047619047616,
+      "bridge": null
+    },
+    {
+      "id": "INV-243",
+      "label": "INV-243",
+      "kind": "invoice",
+      "records": ["INV-243", "PAY-243-1"],
+      "degree": 3,
+      "component": 0,
+      "centrality": 0.14285714285714285,
+      "bridge": null
+    },
+    {
+      "id": "Malnad Works",
+      "label": "Malnad Works",
+      "kind": "customer",
+      "records": ["INV-243"],
+      "degree": 1,
+      "component": 0,
+      "centrality": 0.047619047619047616,
+      "bridge": null
+    },
+    {
+      "id": "PAY-243-1",
+      "label": "PAY-243-1",
+      "kind": "payment",
+      "records": ["INV-243", "PAY-243-1"],
+      "degree": 1,
+      "component": 0,
+      "centrality": 0.047619047619047616,
+      "bridge": null
+    },
+    {
+      "id": "INV-244",
+      "label": "INV-244",
+      "kind": "invoice",
+      "records": ["DEB-244-2", "INV-244", "PAY-244-1"],
+      "degree": 4,
+      "component": 0,
+      "centrality": 0.19047619047619047,
+      "bridge": null
+    },
+    {
+      "id": "Nila Tools",
+      "label": "Nila Tools",
+      "kind": "customer",
+      "records": ["INV-244"],
+      "degree": 1,
+      "component": 0,
+      "centrality": 0.047619047619047616,
+      "bridge": null
+    },
+    {
+      "id": "PAY-244-1",
+      "label": "PAY-244-1",
+      "kind": "payment",
+      "records": ["INV-244", "PAY-244-1"],
+      "degree": 1,
+      "component": 0,
+      "centrality": 0.047619047619047616,
+      "bridge": null
+    },
+    {
+      "id": "DEB-244-2",
+      "label": "DEB-244-2",
+      "kind": "adjustment",
+      "records": ["DEB-244-2", "INV-244"],
+      "degree": 1,
+      "component": 0,
+      "centrality": 0.047619047619047616,
+      "bridge": null
+    },
+    {
+      "id": "INV-245",
+      "label": "INV-245",
+      "kind": "invoice",
+      "records": ["INV-245", "PAY-245-1"],
+      "degree": 3,
+      "component": 0,
+      "centrality": 0.14285714285714285,
+      "bridge": null
+    },
+    {
+      "id": "PAY-245-1",
+      "label": "PAY-245-1",
+      "kind": "payment",
+      "records": ["INV-245", "PAY-245-1"],
+      "degree": 1,
+      "component": 0,
+      "centrality": 0.047619047619047616,
+      "bridge": null
+    },
+    {
+      "id": "INV-246",
+      "label": "INV-246",
+      "kind": "invoice",
+      "records": ["INV-246"],
+      "degree": 2,
+      "component": 0,
+      "centrality": 0.09523809523809523,
+      "bridge": null
+    },
+    {
+      "id": "Arka Castings",
+      "label": "Arka Castings",
+      "kind": "customer",
+      "records": ["INV-246"],
+      "degree": 1,
+      "component": 0,
+      "centrality": 0.047619047619047616,
+      "bridge": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "INV-241",
+      "target": "Kaveri Pumps",
+      "relation": "billed_to",
+      "confirmed": true,
+      "records": ["INV-241"]
+    },
+    {
+      "source": "INV-241",
+      "target": "Sahya Industrial Supplies",
+      "relation": "issued_by",
+      "confirmed": true,
+      "records": ["INV-241"]
+    },
+    {
+      "source": "INV-241",
+      "target": "PAY-241-1",
+      "relation": "payment",
+      "confirmed": true,
+      "records": ["INV-241", "PAY-241-1"]
+    },
+    {
+      "source": "INV-241",
+      "target": "PAY-241-2",
+      "relation": "payment",
+      "confirmed": true,
+      "records": ["INV-241", "PAY-241-2"]
+    },
+    {
+      "source": "INV-241",
+      "target": "CRE-241-3",
+      "relation": "credit_note",
+      "confirmed": true,
+      "records": ["INV-241", "CRE-241-3"]
+    },
+    {
+      "source": "INV-241",
+      "target": "CAN-241-4",
+      "relation": "possible_payment",
+      "confirmed": false,
+      "records": ["INV-241", "CAN-241-4"]
+    },
+    {
+      "source": "Kaveri Pumps",
+      "target": "INV-245",
+      "relation": "billed_to",
+      "confirmed": true,
+      "records": ["INV-245"]
+    },
+    {
+      "source": "Sahya Industrial Supplies",
+      "target": "INV-242",
+      "relation": "issued_by",
+      "confirmed": true,
+      "records": ["INV-242"]
+    },
+    {
+      "source": "Sahya Industrial Supplies",
+      "target": "INV-243",
+      "relation": "issued_by",
+      "confirmed": true,
+      "records": ["INV-243"]
+    },
+    {
+      "source": "Sahya Industrial Supplies",
+      "target": "INV-244",
+      "relation": "issued_by",
+      "confirmed": true,
+      "records": ["INV-244"]
+    },
+    {
+      "source": "Sahya Industrial Supplies",
+      "target": "INV-245",
+      "relation": "issued_by",
+      "confirmed": true,
+      "records": ["INV-245"]
+    },
+    {
+      "source": "Sahya Industrial Supplies",
+      "target": "INV-246",
+      "relation": "issued_by",
+      "confirmed": true,
+      "records": ["INV-246"]
+    },
+    {
+      "source": "INV-242",
+      "target": "Deccan Drives",
+      "relation": "billed_to",
+      "confirmed": true,
+      "records": ["INV-242"]
+    },
+    {
+      "source": "INV-242",
+      "target": "PAY-242-1",
+      "relation": "payment",
+      "confirmed": true,
+      "records": ["INV-242", "PAY-242-1"]
+    },
+    {
+      "source": "INV-242",
+      "target": "REV-242-2",
+      "relation": "reversal",
+      "confirmed": true,
+      "records": ["INV-242", "REV-242-2"]
+    },
+    {
+      "source": "INV-243",
+      "target": "Malnad Works",
+      "relation": "billed_to",
+      "confirmed": true,
+      "records": ["INV-243"]
+    },
+    {
+      "source": "INV-243",
+      "target": "PAY-243-1",
+      "relation": "payment",
+      "confirmed": true,
+      "records": ["INV-243", "PAY-243-1"]
+    },
+    {
+      "source": "INV-244",
+      "target": "Nila Tools",
+      "relation": "billed_to",
+      "confirmed": true,
+      "records": ["INV-244"]
+    },
+    {
+      "source": "INV-244",
+      "target": "PAY-244-1",
+      "relation": "payment",
+      "confirmed": true,
+      "records": ["INV-244", "PAY-244-1"]
+    },
+    {
+      "source": "INV-244",
+      "target": "DEB-244-2",
+      "relation": "debit_note",
+      "confirmed": true,
+      "records": ["INV-244", "DEB-244-2"]
+    },
+    {
+      "source": "INV-245",
+      "target": "PAY-245-1",
+      "relation": "payment",
+      "confirmed": true,
+      "records": ["INV-245", "PAY-245-1"]
+    },
+    {
+      "source": "INV-246",
+      "target": "Arka Castings",
+      "relation": "billed_to",
+      "confirmed": true,
+      "records": ["INV-246"]
+    }
+  ]
+}

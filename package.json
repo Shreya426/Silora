@@ -3,11 +3,12 @@
   "private": true,
   "scripts": {
     "dev:web": "npm --prefix apps/web run dev",
-    "dev:api": "cd services/api && .venv\\Scripts\\python.exe -m uvicorn app.main:app --reload",
+    "dev:api": "cd services/api && .venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --no-access-log",
     "test:web": "npm --prefix apps/web test",
     "test:api": "cd services/api && .venv\\Scripts\\python.exe -m pytest"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "supabase": "^3.7.0"
   }
 }

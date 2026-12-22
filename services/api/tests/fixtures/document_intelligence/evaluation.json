@@ -1,0 +1,319 @@
+{
+  "summary": {
+    "documents": 17,
+    "classification_matches": 16,
+    "matching_values": 60,
+    "annotated_values": 62,
+    "failures": [],
+    "character_recall": 0.9847365829640571,
+    "ocr_similarity": 0.8531,
+    "correct_page_counts": 17,
+    "located": 32,
+    "anchors": 34,
+    "exact_rows": 6,
+    "rows": 6,
+    "median_seconds": 5.438,
+    "p95_seconds": 8.353
+  },
+  "results": [
+    {
+      "name": "invoice.pdf",
+      "failure": null,
+      "pages": 2,
+      "anchors": 2,
+      "rows": 2,
+      "matched": 298,
+      "characters": 298,
+      "ocr": [],
+      "seconds": 6.995,
+      "classification": "invoice",
+      "status": "completed",
+      "verified_values": 11,
+      "methods": [
+        "docling_parse",
+        "docling_parse"
+      ]
+    },
+    {
+      "name": "statement.pdf",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 2,
+      "matched": 266,
+      "characters": 266,
+      "ocr": [],
+      "seconds": 5.225,
+      "classification": "bank_statement",
+      "status": "completed",
+      "verified_values": 4,
+      "methods": [
+        "docling_parse"
+      ]
+    },
+    {
+      "name": "receipt.pdf",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 0,
+      "matched": 139,
+      "characters": 139,
+      "ocr": [],
+      "seconds": 5.894,
+      "classification": "receipt",
+      "status": "completed",
+      "verified_values": 6,
+      "methods": [
+        "docling_parse"
+      ]
+    },
+    {
+      "name": "order.pdf",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 1,
+      "matched": 173,
+      "characters": 173,
+      "ocr": [],
+      "seconds": 5.438,
+      "classification": "purchase_order",
+      "status": "completed",
+      "verified_values": 5,
+      "methods": [
+        "docling_parse"
+      ]
+    },
+    {
+      "name": "delivery.pdf",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 1,
+      "matched": 136,
+      "characters": 136,
+      "ocr": [],
+      "seconds": 5.23,
+      "classification": "delivery_challan",
+      "status": "completed",
+      "verified_values": 4,
+      "methods": [
+        "docling_parse"
+      ]
+    },
+    {
+      "name": "credit.pdf",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 0,
+      "matched": 113,
+      "characters": 113,
+      "ocr": [],
+      "seconds": 5.205,
+      "classification": "credit_note",
+      "status": "completed",
+      "verified_values": 5,
+      "methods": [
+        "docling_parse"
+      ]
+    },
+    {
+      "name": "debit.pdf",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 0,
+      "matched": 101,
+      "characters": 101,
+      "ocr": [],
+      "seconds": 5.866,
+      "classification": "debit_note",
+      "status": "completed",
+      "verified_values": 5,
+      "methods": [
+        "docling_parse"
+      ]
+    },
+    {
+      "name": "transfer.pdf",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 0,
+      "matched": 137,
+      "characters": 137,
+      "ocr": [],
+      "seconds": 8.353,
+      "classification": "payment_proof",
+      "status": "completed",
+      "verified_values": 6,
+      "methods": [
+        "docling_parse"
+      ]
+    },
+    {
+      "name": "contract.pdf",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 0,
+      "matched": 124,
+      "characters": 124,
+      "ocr": [],
+      "seconds": 6.264,
+      "classification": "contract",
+      "status": "completed",
+      "verified_values": 1,
+      "methods": [
+        "docling_parse"
+      ]
+    },
+    {
+      "name": "missing.pdf",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 0,
+      "matched": 54,
+      "characters": 54,
+      "ocr": [],
+      "seconds": 5.497,
+      "classification": "invoice",
+      "status": "partially_completed",
+      "verified_values": 2,
+      "methods": [
+        "docling_parse"
+      ]
+    },
+    {
+      "name": "ambiguous.pdf",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 0,
+      "matched": 38,
+      "characters": 38,
+      "ocr": [],
+      "seconds": 4.993,
+      "classification": "ambiguous",
+      "status": "partially_completed",
+      "verified_values": 0,
+      "methods": [
+        "docling_parse"
+      ]
+    },
+    {
+      "name": "unknown.pdf",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 0,
+      "matched": 46,
+      "characters": 46,
+      "ocr": [],
+      "seconds": 5.308,
+      "classification": "unknown",
+      "status": "partially_completed",
+      "verified_values": 0,
+      "methods": [
+        "docling_parse"
+      ]
+    },
+    {
+      "name": "invalid.pdf",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 0,
+      "matched": 100,
+      "characters": 100,
+      "ocr": [],
+      "seconds": 5.204,
+      "classification": "invoice",
+      "status": "partially_completed",
+      "verified_values": 1,
+      "methods": [
+        "docling_parse"
+      ]
+    },
+    {
+      "name": "scan.pdf",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 0,
+      "matched": 104,
+      "characters": 104,
+      "ocr": [
+        1.0
+      ],
+      "seconds": 6.68,
+      "classification": "invoice",
+      "status": "completed",
+      "verified_values": 4,
+      "methods": [
+        "tesseract"
+      ]
+    },
+    {
+      "name": "rotated.png",
+      "failure": null,
+      "pages": 1,
+      "anchors": 2,
+      "rows": 0,
+      "matched": 53,
+      "characters": 53,
+      "ocr": [
+        1.0
+      ],
+      "seconds": 2.916,
+      "classification": "receipt",
+      "status": "completed",
+      "verified_values": 2,
+      "methods": [
+        "tesseract"
+      ]
+    },
+    {
+      "name": "poor.jpg",
+      "failure": null,
+      "pages": 1,
+      "anchors": 0,
+      "rows": 0,
+      "matched": 20,
+      "characters": 51,
+      "ocr": [
+        0.4124
+      ],
+      "seconds": 2.787,
+      "classification": "unknown",
+      "status": "partially_completed",
+      "verified_values": 0,
+      "methods": [
+        "tesseract"
+      ]
+    },
+    {
+      "name": "mixed.pdf",
+      "failure": null,
+      "pages": 2,
+      "anchors": 2,
+      "rows": 0,
+      "matched": 98,
+      "characters": 98,
+      "ocr": [
+        1.0
+      ],
+      "seconds": 6.996,
+      "classification": "invoice",
+      "status": "completed",
+      "verified_values": 4,
+      "methods": [
+        "docling_parse",
+        "tesseract"
+      ]
+    }
+  ]
+}

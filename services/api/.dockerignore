@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!app/
+!app/**
+**/.env*
+**/__pycache__
+**/*.pyc
+**/*.pem
+**/*.key

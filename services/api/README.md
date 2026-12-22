@@ -13,9 +13,8 @@ Use Python 3.12, a virtual environment, FastAPI, Pydantic v2, an async PostgreSQ
 cd services/api
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev.txt
+python -m pip install ".[worker,dev]"
 uvicorn app.main:app --reload
 ```
 
-This foundation intentionally contains no feature endpoints or implementation modules.
-
+The API includes health, identity, workspaces, cases, documents, review, reconciliation, intelligence, investigations and assistant routes. See [runtime roles and checks](../../docs/architecture/repository-organization.md). See [security](../../docs/architecture/security.md) and [configuration](../../docs/supabase.md).

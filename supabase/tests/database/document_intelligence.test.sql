@@ -1,0 +1,144 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(64);
+insert into auth.users(id) select ('10000000-0000-4000-8000-00000000000'||i)::uuid from generate_series(1,5) i;
+insert into public.workspaces(id,name,created_by) values ('10000000-0000-4000-8000-000000000001','Synthetic Stationery','10000000-0000-4000-8000-000000000001'),('10000000-0000-4000-8000-000000000002','Synthetic Freight','10000000-0000-4000-8000-000000000002');
+insert into public.workspace_memberships(workspace_id,user_id,role) values
+ ('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','owner'),('10000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000002','owner'),('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000003','reviewer'),('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000004','member');
+insert into public.cases(id,workspace_id,title,created_by) values ('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','April invoice','10000000-0000-4000-8000-000000000001'),('10000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000002','Delivery','10000000-0000-4000-8000-000000000002');
+insert into public.documents(id,workspace_id,case_id,object_key,original_name,media_type,size_bytes,sha256,uploaded_by)
+ values ('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001/10000000-0000-4000-8000-000000000001/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','sample.pdf','application/pdf',4096,repeat('b',64),'10000000-0000-4000-8000-000000000001');
+select is((select count(*)::int from pg_class where relnamespace='public'::regnamespace and relrowsecurity
+ and relname ~ '^document_'),5,'RLS enabled');
+select throws_ok($$insert into public.document_processing_jobs(workspace_id,case_id,document_id,requested_by,request_key,pipeline_version,source_sha256)
+ values('10000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002',gen_random_uuid(),'v1',repeat('b',64))$$,'23503',null,'cross-tenant composite FK');
+set local role authenticated;
+set local request.jwt.claim.sub='10000000-0000-4000-8000-000000000002';
+select throws_ok($$select public.enqueue_document('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','v1')$$,'42501',null,'foreign workspace denied');
+select throws_ok($$select public.enqueue_document('10000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','v1')$$,'42501',null,'foreign document denied');
+set local request.jwt.claim.sub='10000000-0000-4000-8000-000000000003';
+select throws_ok($$select public.enqueue_document('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','v1')$$,'42501',null,'reviewer cannot enqueue');
+set local request.jwt.claim.sub='10000000-0000-4000-8000-000000000004';
+select public.enqueue_document('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','v1');
+select public.enqueue_document('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','v1');
+select is((select count(id)::int from public.document_processing_jobs),1,'idempotent member submission');
+select throws_ok($$select public.enqueue_document('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','v1')$$,'23505',null,'one active job');
+select throws_ok($$select * from silora_private.claim_document_job('10000000-0000-4000-8000-000000000001',30)$$,'42501',null,'no user claim');
+select throws_ok($$update public.document_processing_jobs set status='completed'$$,'42501',null,'no user state write');
+reset role;
+select throws_ok($$update public.document_processing_jobs set status='completed'$$,'23514',null,'pending cannot complete');
+select is((select count(*)::int from silora_private.claim_document_job('10000000-0000-4000-8000-000000000005',60)),1,'atomic claim');
+select is((select count(*)::int from silora_private.claim_document_job('10000000-0000-4000-8000-000000000005',60)),0,'no double claim');
+select throws_ok($$update public.document_processing_jobs set status='completed'$$,'23514',null,'no empty completion');
+select throws_ok($$update public.document_processing_jobs set lease_owner='10000000-0000-4000-8000-000000000002',lease_until=clock_timestamp()+interval '5 minutes'$$,'23514',null,'owner cannot change');
+select is((select silora_private.renew_document_lease(id,'10000000-0000-4000-8000-000000000005',1,120)::int from public.document_processing_jobs),1,'current owner renews');
+select is((select silora_private.record_processing_error(id,'10000000-0000-4000-8000-000000000002',1,'temporary',0)::int from public.document_processing_jobs),0,'wrong owner denied');
+select is((select silora_private.record_processing_error(id,'10000000-0000-4000-8000-000000000005',1,'temporary',0)::int from public.document_processing_jobs),1,'recoverable failure');
+select is((select count(*)::int from silora_private.claim_document_job('10000000-0000-4000-8000-000000000005',60)),1,'retry claimed');
+select is((select count(*)::int from public.document_processing_attempts),2,'attempt history');
+create function pg_temp.publish_sample(generation int, fields jsonb) returns uuid language sql as $$
+ select silora_private.publish_document_extraction((select id from public.document_processing_jobs where status='processing'),
+ '10000000-0000-4000-8000-000000000005',generation,'completed',1,'{"category":"invoice","decision":"known","confidence":0.9,"indicators":["tax invoice"]}',
+ fields,'{}','[]') $$;
+select throws_ok($$select pg_temp.publish_sample(1,'[]')$$,'42501',null,'stale generation denied');
+select throws_ok($$select pg_temp.publish_sample(2,'[{"fact_type":"invoice.total","raw_value":"11800","source_locator":{"kind":"page","page":1},"extraction_method":"text"}]')$$,'23514',null,'missing confidence requires reason');
+select is((select count(*)::int from public.document_extractions),0,'publication rolled back');
+select pg_temp.publish_sample(2,'[{"fact_type":"invoice.total","raw_value":"11,800","normalized_value":"11800.00","source_locator":{"kind":"page","page":1,"span":[2,8]},"extraction_method":"text","confidence_reason":"unavailable"}]');
+select is((select count(*)::int from public.extracted_facts where confidence is null),1,'honest unknown confidence');
+select throws_ok($$update public.document_processing_jobs set status='pending'$$,'23514',null,'terminal state locked');
+select throws_ok($$update public.extracted_facts set raw_value='0'$$,'23514',null,'machine values immutable');
+select set_config('test.extraction',(select id::text from public.document_extractions),true);
+select set_config('test.fact',(select id::text from public.extracted_facts where extraction_id is not null),true);
+set local role authenticated;
+set local request.jwt.claim.sub='10000000-0000-4000-8000-000000000004';
+select throws_ok($$select public.review_document_extraction('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',current_setting('test.extraction')::uuid,0,'confirmed')$$,'42501',null,'member cannot confirm');
+set local request.jwt.claim.sub='10000000-0000-4000-8000-000000000003';
+select throws_ok($$insert into public.review_history(workspace_id,fact_id,reviewer_id,action) values ('10000000-0000-4000-8000-000000000001',current_setting('test.fact')::uuid,auth.uid(),'accepted')$$,'42501',null,'legacy route cannot bypass review');
+select throws_ok($$select public.review_document_extraction('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',current_setting('test.extraction')::uuid,0,'corrected',current_setting('test.fact')::uuid,'true')$$,'23514',null,'wrong correction type rejected');
+select throws_ok($$select public.review_document_extraction('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',current_setting('test.extraction')::uuid,0,'corrected',current_setting('test.fact')::uuid,'"12.345"')$$,'23514',null,'invalid precision via direct RPC denied');
+select throws_ok($$select public.review_document_extraction('10000000-0000-4000-8000-000000000001',gen_random_uuid(),current_setting('test.extraction')::uuid,0,'confirmed')$$,'42501',null,'tampered document rejected');
+select throws_ok($$select public.review_document_extraction('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',current_setting('test.extraction')::uuid,0,'accepted',gen_random_uuid())$$,'42501',null,'tampered fact rejected');
+select is(public.review_document_extraction('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',current_setting('test.extraction')::uuid,0,'corrected',current_setting('test.fact')::uuid,'"11801.00"'),1,'reviewer correction');
+select throws_ok($$select silora_private.take_projection()$$,'42501',null,'user cannot claim');
+reset role;
+set local role silora_document_worker;
+select set_config('test.projection',silora_private.take_projection()::text,true);
+select is((current_setting('test.projection')::jsonb->'fields' @> '[{"value":"11801.00","revision":1}]')::int,1,'effective input');
+select is((silora_private.take_projection() is null)::int,1,'exclusive claim');
+select is(silora_private.finish_projection(gen_random_uuid(),'{"status":"failed"}')::int,0,'stale token');
+select is(silora_private.finish_projection((current_setting('test.projection')::jsonb->>'token')::uuid,'{"status":"failed"}')::int,1,'failure stored');
+select is((silora_private.take_projection() is null)::int,1,'no retry loop');
+savepoint corrected_success;
+reset role;
+set local role authenticated;
+select public.review_document_extraction('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',current_setting('test.extraction')::uuid,1,'corrected',current_setting('test.fact')::uuid,'"11802.00"');
+reset role;
+select set_config('test.oldtoken',silora_private.take_projection()->>'token',true);
+set local role authenticated;
+select public.review_document_extraction('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',current_setting('test.extraction')::uuid,2,'corrected',current_setting('test.fact')::uuid,'"11803.00"');
+reset role;
+select is(silora_private.finish_projection(current_setting('test.oldtoken')::uuid,'{"status":"ready"}')::int,0,'racing correction blocks stale publication');
+select is(silora_private.finish_projection((silora_private.take_projection()->>'token')::uuid,'{"status":"ready","canonical":[],"entities":[],"duplicates":[],"protected_fields":[]}')::int,1,'latest projection published');
+select is((select count(*)::int from silora_private.corrected_reports),2,'failed and successful snapshots preserved');
+set local role authenticated;
+select is((public.read_governance('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',current_setting('test.extraction')::uuid,true)->>'revision')::int,3,'reviewer receives latest snapshot');
+rollback to corrected_success;
+reset role;
+set local role authenticated;
+select throws_ok($$select public.review_document_extraction('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',current_setting('test.extraction')::uuid,0,'confirmed')$$,'PT409',null,'stale revision denied');
+select is(public.review_document_extraction('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',current_setting('test.extraction')::uuid,1,'confirmed'),2,'confirm exact revision');
+select is((select count(*)::int from public.review_history where reviewer_id=auth.uid() and prior_value='"11800.00"'),1,'review actor and previous value');
+select throws_ok($$delete from public.document_extraction_reviews$$,'42501',null,'cannot delete decisions');
+select throws_ok($$update public.review_history set action='rejected'$$,'42501',null,'cannot rewrite audit');
+set local request.jwt.claim.sub='10000000-0000-4000-8000-000000000002';
+select is((select count(id)::int from public.document_processing_jobs)+(select count(id)::int from public.document_processing_attempts)
+ +(select count(*)::int from public.document_classifications)+(select count(*)::int from public.document_extractions)
+ +(select count(*)::int from public.document_extraction_reviews)+(select count(*)::int from public.review_history)
+ +(select count(*)::int from public.extracted_facts),0,'foreign rows invisible');
+select throws_ok($$select public.review_document_extraction('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',current_setting('test.extraction')::uuid,2,'confirmed')$$,'42501',null,'foreign review denied');
+set local request.jwt.claim.sub='10000000-0000-4000-8000-000000000001';
+select public.enqueue_document('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','v1');
+select is((select count(id)::int from public.document_processing_jobs),1,'terminal request replay');
+select public.enqueue_document('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','v1');
+reset role;
+select count(*) from silora_private.claim_document_job('10000000-0000-4000-8000-000000000005',60);
+select pg_temp.publish_sample(1,'[{"fact_type":"invoice.total","raw_value":"11800","source_locator":{"kind":"page","page":1},"extraction_method":"text","confidence":0.95}]');
+select is((select max(version) from public.document_extractions),2,'new extraction version');
+set local role authenticated;
+select throws_ok($$select public.review_document_extraction('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',current_setting('test.extraction')::uuid,2,'rejected')$$,'PT409',null,'superseded version locked');
+select public.enqueue_document('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000003','v2');
+select public.cancel_document_processing('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',id) from public.document_processing_jobs where status='pending';
+select is((select count(id)::int from public.document_processing_jobs where status='cancelled'),1,'owner cancellation');
+select public.enqueue_document('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000004','v3');
+reset role;
+select count(*) from silora_private.claim_document_job('10000000-0000-4000-8000-000000000005',1);
+select pg_sleep(1.05);
+select is((select count(*)::int from public.document_processing_jobs where status='processing' and silora_private.recover_document_job(id)),1,'expired lease reclaimed');
+select count(*) from silora_private.claim_document_job('10000000-0000-4000-8000-000000000005',60);
+update public.document_processing_jobs set status='pending',error_code='temporary' where status='processing';
+select count(*) from silora_private.claim_document_job('10000000-0000-4000-8000-000000000005',60);
+select throws_ok($$update public.document_processing_jobs set status='pending',error_code='temporary' where status='processing'$$,'23514',null,'retry budget enforced');
+update public.document_processing_jobs set status='failed',error_code='exhausted' where status='processing';
+select is((select count(*)::int from public.document_processing_attempts where outcome='expired'),1,'expired attempt preserved');
+select throws_ok($$update public.document_processing_attempts set outcome='cancelled'$$,'23514',null,'finished attempt immutable');
+set local role authenticated;
+select public.enqueue_document('10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000005','v4');
+reset role;
+select count(*) from silora_private.claim_document_job('10000000-0000-4000-8000-000000000005',60);
+select throws_ok($$select pg_temp.publish_sample(1,'[{"fact_type":"invoice.total","raw_value":"100","source_locator":{"kind":"page","page":0},"extraction_method":"text","confidence":0.7}]')$$,'23514',null,'invalid page rejected');
+select throws_ok($$select silora_private.publish_document_extraction((select id from public.document_processing_jobs where status='processing'),
+ '10000000-0000-4000-8000-000000000005',1,'partially_completed',1,'{"decision":"ambiguous"}','[]','{invoice_number}','[]')$$,'23514',null,'unknown classification confidence requires a reason');
+select silora_private.publish_document_extraction((select id from public.document_processing_jobs where status='processing'),
+ '10000000-0000-4000-8000-000000000005',1,'partially_completed',1,'{"decision":"ambiguous","confidence_reason":"conflicting headings"}',
+ '[]','{invoice_number}','[{"field_path":"invoice_number","code":"missing"}]');
+select is((select count(*)::int from public.document_processing_jobs where status='partially_completed'),1,'partial result recorded');
+select is((select count(*)::int from public.document_extractions where review_revision=0),2,'new results do not inherit approvals');
+select throws_ok($$delete from public.documents where id='10000000-0000-4000-8000-000000000001'$$,'23514',null,'retention protects original');
+update public.workspace_memberships set active=false where user_id='10000000-0000-4000-8000-000000000003';
+set local role authenticated;
+set local request.jwt.claim.sub='10000000-0000-4000-8000-000000000003';
+select is((select count(*)::int from public.document_extractions),0,'inactive reviewer denied');
+reset role;
+select is((select count(*)::int from silora_private.application_errors where source='worker' and job_id is not null and function_name='run_once' and error_code='exhausted'),1,'terminal worker error captured');
+select * from finish();
+rollback;

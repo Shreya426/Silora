@@ -1,0 +1,5 @@
+# Restricted operational diagnostics
+
+Silora needs to locate a failing operation from a support reference without copying customer evidence into logs. Generate the UUID at the API boundary. Capture the application frame, error class and a controlled statement. Resolve confirmed account email inside PostgreSQL. Never accept an email or exception message from the browser. Operators must restrict and audit access to this table as personal data. Retention, deletion and permitted purposes still require business approval.
+
+Share HTTP connections across requests while keeping authorization and cookies request-local. Use a bounded asynchronous diagnostics queue so a slow database cannot stall the response. Retry transient delivery once under the same reference. A process crash, saturation or sustained outage can lose a diagnostic. Collect the structured fallback logs separately and alert on loss. Worker attempts record their failure inside PostgreSQL. Diagnostic delivery must never decide the outcome of a financial transaction. Existing immutable domain events remain authoritative.

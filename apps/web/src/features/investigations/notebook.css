@@ -1,0 +1,42 @@
+.notebook,
+.notebook fieldset,
+.notebook label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.notebook fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.notebook label {
+  display: grid;
+  gap: 0.4rem;
+}
+.notebook select,
+.notebook input,
+.notebook textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.notebook-scope {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.notebook-claim {
+  padding: 0.75rem 1rem;
+  border-inline-start: 3px solid #35958b;
+}
+.notebook-claim strong {
+  text-transform: capitalize;
+}
+.notebook pre {
+  white-space: pre-wrap;
+  max-height: 26rem;
+  overflow: auto;
+}
+.notebook [id^="source-"] {
+  scroll-margin-top: 6rem;
+}

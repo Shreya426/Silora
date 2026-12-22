@@ -1,18 +1,365 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./workspace.css";
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-foreground: white;
   --color-border: var(--border);
 }
 :root {
-  --background: #f7f8f6;
-  --foreground: #162f30;
-  --primary: #11645a;
-  --primary-foreground: white;
-  --border: #d5dfdc;
-  --radius: 0.625rem;
+  --background: #f5f7f8;
+  --foreground: #172b33;
+  --primary: #11675d;
+  --border: #dce4e6;
+  --muted: #586d76;
+  --radius: 10px;
+}
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+b,
+strong {
+  font-weight: 600;
+  color: var(--foreground);
+  line-height: 1.3;
+}
+h1 {
+  font-size: clamp(25px, 2.3vw, 33px);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+h3 {
+  font-size: 16px;
+}
+p,
+small,
+dt {
+  color: var(--muted);
+}
+small {
+  display: block;
+  font-size: 12px;
+}
+h1 + p,
+h2 + p {
+  margin-top: 7px;
+}
+a,
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+:focus-visible {
+  outline: 3px solid #35998d;
+  outline-offset: 3px;
+}
+.btn,
+.text-link,
+.actions,
+.brand,
+.row,
+.form-actions,
+.page-title,
+.section-head,
+.pager,
+.member,
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn {
+  background: var(--primary);
+  color: white;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.btn svg {
+  height: 17px;
+  width: 17px;
+}
+.btn:not(:disabled):hover {
+  background: #0b534b;
+}
+.btn.secondary,
+.pager button,
+.icon {
+  background: white;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+.btn.secondary:not(:disabled):hover,
+.pager button:hover,
+.icon:hover {
+  background: #edf5f3;
+}
+.text-link,
+.case-name,
+.events a {
+  color: var(--primary);
+  font-weight: 600;
+  gap: 4px;
+}
+.text-link:hover,
+.case-name:hover,
+.events a:hover {
+  text-decoration: underline;
+}
+.brand {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+}
+.brand svg {
+  color: #16786b;
+  width: 28px;
+  height: 28px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.card,
+.auth-card,
+.stats section {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 3px #18394104;
+  min-width: 0;
+}
+.card {
+  overflow: hidden;
+}
+.pad,
+.section-head {
+  padding: 23px 25px;
+}
+.row,
+.form-actions,
+.page-title,
+.section-head {
+  justify-content: space-between;
+}
+.section-head {
+  padding-block: 18px;
+  border-bottom: 1px solid #e8edef;
+}
+.page-title {
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+.page-title > div {
+  min-width: 0;
+}
+.page-title p {
+  overflow-wrap: anywhere;
+}
+.actions {
+  flex-wrap: wrap;
+}
+.form-grid,
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.form-grid {
+  margin-top: 22px;
+}
+.form-grid.card {
+  margin-top: 0;
+  max-width: 960px;
+}
+.form-grid h2:not(:first-child),
+.form-actions,
+.facts {
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  margin-top: 6px;
+}
+.full {
+  grid-column: 1/-1;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 550;
+  font-size: 13px;
+  min-width: 0;
+}
+input,
+textarea,
+select {
+  border: 1px solid #cad5da;
+  background: white;
+  border-radius: 7px;
+  padding: 9px 11px;
+  color: var(--foreground);
+  font-weight: 400;
+  min-width: 0;
+  font-size: 14px;
+}
+input,
+textarea {
+  width: 100%;
+}
+select {
+  padding-right: 24px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #788991;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #16786b55;
+  border-color: var(--primary);
+}
+.notice {
+  background: #fff5e7;
+  border: 1px solid #f0d7ae;
+  padding: 14px;
+  border-radius: 8px;
+  color: #814411;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.auth-screen,
+.center-state {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  min-height: 100dvh;
+  padding: 22px;
+  background: #edf3f2;
+}
+.auth-card {
+  width: min(100%, 410px);
+  display: grid;
+  gap: 18px;
+  padding: clamp(20px, 4vw, 36px);
+}
+.auth-card .brand {
+  margin-bottom: 10px;
+}
+.auth-card h1 + p {
+  margin-top: -12px;
+}
+.wide {
+  width: 100%;
+}
+.divider {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.divider:before,
+.divider:after {
+  content: "";
+  background: var(--border);
+  height: 1px;
+  flex: 1;
+}
+.setup {
+  max-width: 800px;
+  margin: auto;
+  padding: 32px 20px 64px;
+}
+.setup header {
+  margin-bottom: 28px;
+}
+.eyebrow {
+  font-size: 11px;
+  color: var(--primary);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 12px;
+}
+.empty {
+  padding: 38px 20px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+}
+.empty svg {
+  color: #689089;
+}
+.empty p {
+  max-width: 400px;
+}
+.skeleton {
+  padding: 28px;
+  width: 100%;
+  display: grid;
+  gap: 18px;
+}
+.skeleton i {
+  display: block;
+  background: #e2e9eb;
+  border-radius: 6px;
+  height: 26px;
+}
+.skeleton i:nth-child(2) {
+  width: 75%;
+}
+.skeleton i:last-child {
+  width: 50%;
+}
+@media (max-width: 650px) {
+  .form-grid,
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pad,
+  .section-head {
+    padding: 18px;
+  }
+  .form-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .form-actions .btn {
+    width: 100%;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
