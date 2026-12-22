@@ -1,6 +1,6 @@
 # Phase 3 · Investigation workspace
 
-Follow the [Windows setup](../README.md) and [migration guide](supabase.md). Use one root .env. Start the two processes from the repository root in separate terminals with `npm.cmd run dev:api` and `npm.cmd run dev:web`. Open http://localhost:3000/login. Keep the first FRONTEND_ORIGIN entry equal to the address used in the browser.
+Follow the [local setup](development.md) and [migration guide](supabase.md). Use one root .env. Start the two processes from the repository root in separate terminals with `npm.cmd run dev:api` and `npm.cmd run dev:web`. Open http://localhost:3000/login. Keep the first FRONTEND_ORIGIN entry equal to the address used in the browser.
 
 ## Google OAuth
 

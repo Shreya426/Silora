@@ -1,6 +1,6 @@
 # Silora repository map
 
-Start with the [setup guide](../README.md) and [organization decisions and command reference](architecture/repository-organization.md).
+Start with the [setup guide](development.md) and [organization decisions and command reference](architecture/repository-organization.md).
 
 | Path | Ownership |
 | --- | --- |
@@ -24,5 +24,7 @@ Start with the [setup guide](../README.md) and [organization decisions and comma
 - [Development](development.md), [Supabase](supabase.md), [worker operations](document-worker.md) and [observability](architecture/observability.md)
 - [Investigations](investigations.md), [document intelligence](document-intelligence.md) and [research](research/problem-validation.md)
 - [Phase 4 readiness](reports/phase-4-readiness.md), [governance](reports/phase-5.md), [closure](reports/phase-5-closure.md), [reconciliation](reports/phase-6.md), [intelligence](reports/phase-7.md), [investigations](reports/phase-8.md) and [operations](reports/phase-9.md)
+
+[Technical report index](reports/README.md) · [Railway deployment](railway.md)
 
 Reports describe their original milestones. Use the current manifests and setup guide for installation.

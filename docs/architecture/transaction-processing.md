@@ -1,5 +1,7 @@
 # Transaction processing and matching
 
+This design covers candidate techniques and implementation constraints. For current posting rules see [reviewed reconciliation](reconciliation.md).
+
 Use Polars as the single application table engine. Keep document conversion objects behind the parser boundary. Pass typed records and source references, never parser-specific DataFrames, to transaction processing.
 
 1. Validate schema and preserve raw strings, including leading zeros. Normalize whitespace, currency, Indian grouping, dates and debit/credit direction using versioned rules. Reject ambiguous dates and contradictory signs for review. Distinguish zero, missing and invalid values.

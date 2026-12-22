@@ -1,4 +1,4 @@
-# ADR · Reviewed case reconciliation
+# Reviewed case reconciliation
 
 FastAPI derives a bounded case projection using deterministic Python. Only a latest, explicitly confirmed extraction with ready governance is eligible. Case source revisions include field reviews, governance and explicit pair decisions. A changed source set invalidates the whole active projection conservatively. A reviewer must start a fresh version to reuse changed evidence. Original files and historic decisions stay intact.
 

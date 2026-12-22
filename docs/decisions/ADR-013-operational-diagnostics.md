@@ -1,4 +1,4 @@
-# Restricted operational diagnostics
+# ADR-013 · Restricted operational diagnostics
 
 Silora needs to locate a failing operation from a support reference without copying customer evidence into logs. Generate the UUID at the API boundary. Capture the application frame, error class and a controlled statement. Resolve confirmed account email inside PostgreSQL. Never accept an email or exception message from the browser. Operators must restrict and audit access to this table as personal data. Retention, deletion and permitted purposes still require business approval.
 

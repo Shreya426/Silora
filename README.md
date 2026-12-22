@@ -1,115 +1,102 @@
 # Silora
 
-[Railway service setup, environment boundaries and worker prerequisites](docs/railway.md)
+**Trace an outstanding invoice from the original document to the decision that changed its balance.**
 
-Silora is a transaction intelligence and evidence reconciliation platform for Indian MSME suppliers and accounts teams. [Phase 3](docs/investigations.md) adds business onboarding, cases, private evidence, activity and dashboard totals. The public page and health routes still run without Supabase. Follow the [Supabase setup guide](docs/supabase.md) before using authentication.
+Silora helps Indian MSMEs, suppliers and accounts teams investigate payment discrepancies. A bank transfer may cover several invoices, a reversal can reopen a balance, and a matching amount alone cannot establish which invoice a buyer paid. Silora brings the supporting records, calculations and reviewer decisions together in one workspace.
 
-## Repository guide
+### A payment that looks like a match
 
-[Project map](docs/project-structure.md) Â· [Architecture and commands](docs/architecture/repository-organization.md) Â· [Worker setup](docs/document-worker.md)
+In the fictional Sahya case study, Kaveri Pumps owes **₹4,80,000** on invoice **INV-241**. Two confirmed payments total ₹2,80,000. A ₹20,000 credit note brings the outstanding balance to **₹1,80,000**.
 
-Next.js and TypeScript serve the interface. FastAPI owns the domain services. A separate worker processes documents against Supabase PostgreSQL and private Storage. Run `npm ci` at the root for local database tooling, independently of the web install.
+Another transfer matches that amount but lacks the invoice reference. Silora shows it as a candidate and keeps the balance open. A reviewer can inspect the bank entry, request remittance advice and decide whether to allocate the payment. The case study is read-only.
 
-## Windows PowerShell quick start
+[Local setup](docs/development.md) · [System design](docs/architecture/system-design.md) · [Security](docs/architecture/security.md) · [Railway deployment](docs/railway.md)
 
-Install Git for Windows, VS Code, Node.js 22.23.5 with npm 10.9.9 and 64-bit Python 3.12 (tested with 3.12.10). Enable the Python launcher during installation. Open a fresh PowerShell window and verify the tools.
+## From evidence to a decision
 
-```powershell
-git --version
-code --version
-node -v
-npm.cmd -v
-py -3.12 -V
+| Task | What Silora does |
+| --- | --- |
+| Review documents | Validates uploads, queues processing and links extracted fields to source locations. Reviewers can correct or reject values while retaining earlier versions. Upload and conversion support differ by format. |
+| Protect sensitive information | Runs local privacy checks and produces restricted and redacted views. Access depends on workspace membership and permissions. |
+| Reconcile transactions | Compares invoices, payments, returns, fees and adjustments. Deterministic calculations use confirmed allocations. Suggested or rejected links do not change the balance. |
+| Examine financial activity | Shows dated receipts, invoice exposure, counterparty histories and outstanding amounts. Exceptions identify records worth investigating without implying misconduct. |
+| Explore relationships | The evidence graph distinguishes confirmed and candidate links. Follow a connection back to the records behind it. |
+| Investigate and report | Ask the assistant about a balance or open invoices, inspect citations and review proposed allocations. The notebook records findings, unresolved questions and decisions for export. Financial changes require explicit approval. |
+
+## Architecture
+
+Silora is a modular monolith. The API and processing worker share Python domain code and run as separate processes. The browser never needs privileged Storage or database credentials.
+
+```mermaid
+flowchart LR
+  Web["Next.js web app"] -->|Sign in| Auth["Supabase Auth"]
+  Web -->|Bearer token| API["FastAPI routes and authorization"]
+  API -->|Verify signing keys| Auth
+  API --> Domain["Case, reconciliation and investigation services"]
+  Domain --> Repo["Repositories"]
+  Repo --> DB[("PostgreSQL with RLS")]
+  API -->|Authorized file operations| Storage["Private Supabase Storage"]
+  Worker["Document worker"] -->|Claim jobs and publish results| DB
+  Worker -->|Lease and private socket| Broker["Storage broker"]
+  Broker -->|Verify lease| DB
+  Broker -->|Read original| Storage
+  Worker -->|Isolated process| Converter["Document conversion and OCR"]
 ```
 
-Start each terminal in the Silora folder. Use a single .env at the repository root. For a fresh checkout only, create it once from .env.example before changing directories.
+- **Web** uses Next.js, React and TypeScript for sessions, case navigation, evidence review and typed API requests.
+- **API** uses FastAPI, Python 3.12 and Pydantic. Routes check identity and access. Domain services own the financial rules. Repositories handle persistence.
+- **Processing** uses PostgreSQL-backed jobs, an isolated converter, Docling Parse and Tesseract. Presidio and spaCy support local privacy processing. NetworkX supports evidence analysis.
+- **Investigations** use LangGraph to coordinate bounded retrieval, reasoning and validation. The case workflow uses local evidence. The optional development Groq adapter operates on fixed fictional packets. It does not send customer cases for inference or determine financial outcomes. See [the inference decision](docs/decisions/ADR-012-investigation-inference.md).
 
-```powershell
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| [apps/web](apps/web/) | Application routes, shared components, feature modules and browser tests |
+| [services/api](services/api/) | FastAPI, services, repositories, workers, integrations and Python tests |
+| [supabase](supabase/) | Ordered migrations, local configuration, database tests and operational SQL |
+| [scripts](scripts/) | Evaluation, explicit hosted verification and processing startup tools |
+| [docs](docs/) | Architecture, decisions, setup, research and technical reports |
+
+## Getting started
+
+Use Node.js 22, npm and Python 3.12. Follow the [development guide](docs/development.md) to install the two npm projects and the Python environment, configure Supabase and start the web and API processes.
+
+For local development, copy [.env.example](.env.example) to a new root `.env` only if one does not already exist. These local defaults illustrate the two origins.
+
+```dotenv
+NEXT_PUBLIC_API_URL=http://localhost:8000
+FRONTEND_ORIGIN=http://localhost:3000
+APP_ENV=development
 ```
 
-### Terminal 1 Â· API
+Authentication needs a configured [Supabase project](docs/supabase.md). The read-only study also requires sign-in. Document processing needs the [worker and converter](docs/document-worker.md). API health checks can run without hosted credentials.
 
-For an existing installation, run `npm run dev:api` from the Silora root in Command Prompt. It selects the API virtual environment automatically. To run Uvicorn directly from the root with that environment activated, use
+## Testing
 
-```cmd
-python -m uvicorn app.main:app --app-dir services\api --reload --reload-dir services\api\app --port 8000 --no-access-log
-```
+After installation, run each command in the indicated directory. Activate the API environment for Python checks.
 
-For first-time setup in PowerShell, change into the API folder before starting Uvicorn.
+| Directory | Commands | Coverage |
+| --- | --- | --- |
+| `apps/web` | `npm test` · `npm run test:e2e` | Vitest and Playwright with synthetic accounts |
+| `apps/web` | `npm run lint` · `npm run typecheck` · `npm run format:check` · `npm run build` | Static checks and optimized Next.js build |
+| `services/api` | `python -m pytest -q` · `python -m mypy app` | Domain rules, authentication, processing, assistant permissions and type checks |
+| `services/api` | `python -m ruff check app tests` · `python -m ruff format --check app tests` | Python lint and formatting |
+| Repository root | `node supabase/tests/replay.mjs` | Local migration replay and SQL assertions using simulated Supabase interfaces |
 
-```powershell
-Set-Location services\api
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install ".[worker,dev]"
-python -m uvicorn app.main:app --reload --port 8000
-```
+The [development guide](docs/development.md) covers browser installation and native tests. Local replay cannot establish that hosted grants, policies or migrations are correct.
 
-If the launcher is missing, replace `py -3.12` with `& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"`. If script execution is restricted, skip activation and use `.\.venv\Scripts\python.exe` in place of `python` for each command. Runtime-only installs use `python -m pip install .`.
+## Security and deployment
 
-### Terminal 2 Â· Web
+FastAPI verifies bearer tokens and checks workspace membership. PostgreSQL row-level security provides a second boundary. Original documents remain in private Storage. Keep database passwords, provider keys and privileged Supabase keys out of Git and browser bundles. Inject credentials separately for the API, worker and broker.
 
-```powershell
-Set-Location apps\web
-npm.cmd ci
-npm.cmd run dev
-```
+The [Railway guide](docs/railway.md) covers separate web and API builds, health checks, OAuth redirects and process settings. The worker requires a non-root Linux environment, converter isolation and a private Unix socket shared with the broker. Independent network services alone do not satisfy that requirement.
 
-Open [Silora](http://localhost:3000) and follow **Check API health**. Both checks below should return `status=ok` and `service=silora-api`. They do not check third-party services.
+**Release status** — Railway runtime compatibility, hosted migration history, tenant isolation and recovery must be verified in the target environment. Pending assistant approvals are process-local. Review this constraint before scaling the API.
 
-```powershell
-Invoke-RestMethod http://localhost:8000/health
-Invoke-RestMethod http://localhost:8000/api/v1/health
-```
+## Further reading
 
-After setup, run `npm.cmd run dev:api` and `npm.cmd run dev:web` from the root in separate terminals. Stop each with Ctrl+C.
-
-## Configuration
-
-For authentication set the URL and publishable key for the same project in both apps. Both processes use the root .env. Shell variables take precedence. Restart after edits.
-
-- The web npm scripts preload the three approved NEXT_PUBLIC_ settings and server-only FRONTEND_ORIGIN before Next.js starts. Rebuild after changing public values in production. NEXT_PUBLIC_API_URL defaults to http://localhost:8000. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY together. All NEXT_PUBLIC_ values are public.
-- Pydantic Settings resolves the root .env relative to the API source file. APP_ENV defaults to development, APP_NAME to Silora API, API_V1_PREFIX to /api/v1 and FRONTEND_ORIGIN to http://localhost:3000. Use comma-separated HTTP(S) origins without paths. Match the exact web port and hostname.
-- Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY together. Both are mandatory for staging and production. SUPABASE_JWKS_URL is optional and must match the project signing endpoint. FastAPI requires SUPABASE_SECRET_KEY for private file transfers. Set `GROQ_EXTRACTION_MODEL=openai/gpt-oss-20b` for extraction and `GROQ_REASONING_MODEL=openai/gpt-oss-120b` for reasoning. These independent API settings replace `GROQ_MODEL`. No inference runs in this phase. Keep privileged keys exclusively on the server. Never commit local environment files.
-
-## Repository and roadmap
-
-- `apps/web/src/app` holds the App Router shell. Current screens include dashboard, cases, documents and settings. Planned features include transactions, reconciliation, evidence graphs, AI investigations, and reports. Shared presentation helpers live in `src/lib`. Use `src/components/ui` for shadcn components.
-- `services/api/app/api` holds HTTP routes. Services enforce workspace authorization and original file access. Future services cover document processing with provenance, deterministic reconciliation, bounded AI orchestration, human review, reporting and persistence.
-- `supabase/migrations` contains the versioned schema and access policies for PostgreSQL, RLS and private storage. Local startup does not apply it.
-- See [developer checks and OCR](docs/development.md), [system design](docs/architecture/system-design.md) and [technology decisions](docs/decisions/ADR-001-technology-stack.md) for the broader design.
-
-
-## Phase 3 review
-
-Visit /register, confirm your email, then use /login and /dashboard. GET /api/v1/me and GET /api/v1/workspaces/{workspace_id}/membership require a Supabase bearer access token. No real workspace is automatically provisioned.
-
-[Technology selection](docs/architecture/technology-stack.md) Â· [Data model](docs/architecture/data-model.md) Â· [Authentication, authorization and Storage](docs/architecture/security.md) Â· [Database setup and tests](docs/supabase.md) Â· [Decisions](docs/decisions/)
-
-## Local document processing Â· Phase 4.3â€“4.5
-
-See the [worker setup, verification results and limits](docs/document-worker.md). Processing is an explicit API operation. The worker runs separately and requires a dedicated database login. The two Phase 4 migrations remain local. Phase 3 uploads and downloads run independently.
-
-## Phase 4 Â· Processing and review
-
-See the [implementation report and deployment gate](docs/document-intelligence.md). Start the web app and API with the existing root commands. Processing additionally requires all three ordered document migrations and a separate [worker](docs/document-worker.md) with a restricted database login. From services/api run `python -m app.workers.run_processing` in its environment. Upload a synthetic document in an open case, choose Process document and open Review when a version appears. The hosted schema has not been upgraded by this batch.
-
-
-## Phase 5 Â· Local data governance
-
-See [governance setup and verification](docs/reports/phase-5.md). Install the updated worker dependencies before using the pending local governance migration, after the three Phase 4 migrations. In Review, authorized reviewers can inspect Privacy and Standardization. The protected preview is for internal use only. Hosted rollout remains deferred.
-
-### Local reconciliation
-
-After applying all migrations in order to a disposable local database, start the API, web app and document worker using the existing setup. Sign in as an owner, admin or reviewer. In a case, process evidence and confirm the latest extraction. After corrections allow the worker to regenerate Standardization. Open **Review transactions**, start a version and inspect Comparisons. Only explicit confirmed allocations affect balances. See [Phase 6](docs/reports/phase-6.md) for limitations. No new environment variables are required.
-
-### Financial intelligence
-
-Install the pinned API requirements including NetworkX. Use only a disposable local database for the pending migrations. In an open case, confirm extractions, start reconciliation and allocate supported payments. Choose **Explore relationships**, set a date range and select **Analyse period**. Open Findings to inspect rule inputs and evidence. The graph uses actual case data and never inserts demo records. See [Phase 7](docs/reports/phase-7.md).
-
-### Investigation notebook
-Install the updated API requirements, replay local migrations in order and start a current case reconciliation. Under Explore relationships open a period for graph questions, then open the investigation notebook. No provider key is required for local evidence queries. See [Phase 8](docs/reports/phase-8.md) for the synthetic integration, permissions and limitations.
-
-## Operational checks
-Use GET /health for liveness and GET /ready for API configuration and database readiness. Apply the reviewed operations migration with its dependencies before rolling out the dashboard change. See the [release review and support query](docs/reports/phase-9.md) and [read-only database checks](supabase/operations/health.sql). Hosted rollout remains gated.
+- [Repository organization](docs/architecture/repository-organization.md) and [complete project map](docs/project-structure.md)
+- [Data model](docs/architecture/data-model.md), [privacy controls](docs/architecture/privacy-and-pii.md) and [operational diagnostics](docs/architecture/observability.md)
+- [Reconciliation rules](docs/architecture/reconciliation.md) and [evidence graph](docs/architecture/evidence-graph.md)
+- [Architecture decisions](docs/decisions/), [technical reports](docs/reports/) and [problem validation](docs/research/problem-validation.md)

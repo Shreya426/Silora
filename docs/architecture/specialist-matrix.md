@@ -1,6 +1,8 @@
 # Specialist implementation matrix
 
-Decisions for the next feature work, not a request to install packages. The module column names intended responsibilities inside the existing modular monolith. “Later” means only with the feature that consumes it. Installed status covers the inspected Silora Python environment and declared Node dependencies. External services and native executables are listed separately.
+Historical dependency evaluation. Candidate commands below are for isolated experiments. Use the [project manifest](../../services/api/pyproject.toml) and [setup guide](../development.md) for current installation.
+
+The module column names intended responsibilities inside the existing modular monolith. “Later” means only with the feature that consumes it. Installed status covers the inspected Silora Python environment and declared Node dependencies. External services and native executables are listed separately.
 
 ## Core dependencies
 

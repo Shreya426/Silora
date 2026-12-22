@@ -1,6 +1,6 @@
 # Silora Phase 4 · Document intelligence and review
 
-Local implementation report · 19 December 2026. **Hosted rollout is pending.** No production credentials were issued, no hosted migration was run and no customer evidence was used. See the [initial plan](architecture/phase-4-implementation-plan.md), [foundation](architecture/document-intelligence-foundation.md) and [worker and labelled corpus](document-worker.md) for earlier milestones.
+Local implementation report · 19 December 2026. **Hosted rollout is pending.** No production credentials were issued, no hosted migration was run and no customer evidence was used. See the [original audit results](reports/document-intelligence-baseline.md), [foundation](architecture/document-intelligence-foundation.md) and [worker and labelled corpus](document-worker.md) for earlier milestones.
 
 ## 4.6 · Integrity
 

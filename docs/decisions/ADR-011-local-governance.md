@@ -1,4 +1,4 @@
-# ADR 011 · Local versioned governance
+# ADR-011 · Local versioned governance
 
 Keep processing local in the existing worker. Reuse the parsed stream without persisting another raw page corpus. Store masked previews separately from immutable machine facts and restrict canonical representations to reviewers through scoped functions. Use typed response allowlists and suppress unrecognized prose so missed detections do not flow into the preview. Group exact aliases without automatic identity merges. Preserve correction events separately and block decisions on corrected snapshots.
 

@@ -1,5 +1,7 @@
 # Phase 4.2 · Database foundation and processing contracts
 
+Historical schema checkpoint. The worker and review interface described as pending at this point are now implemented. See [current boundaries](system-design.md).
+
 Local implementation only. The migration has not been applied to hosted Supabase. The upload path, original files, API routes and frontend functionality are unchanged. This milestone defines database operations and typed contracts. There is no running consumer, parser, model call or extraction endpoint.
 
 ## Data model and access

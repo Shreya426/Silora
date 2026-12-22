@@ -1,6 +1,6 @@
 # Supabase setup and release checks
 
-Run PowerShell from C:\Users\shrey\Silora. The web and API setup is in [README](../README.md). Never paste command output containing keys into tickets or logs.
+Run PowerShell from the repository root. Start with [local development](development.md). Never paste command output containing keys into tickets or logs.
 
 ## Local development
 
@@ -34,7 +34,7 @@ The second command runs a disposable PGlite database without Docker. It executes
 2. Under Authentication → Sign In / Providers enable email and password with confirmation. In URL Configuration set the Site URL to http://localhost:3000/login for development and allow only exact trusted redirects. Use the standard confirmation link and sign in after verification. Use the local mail viewer from CLI status for local confirmation. Set a 12-character minimum and configure SMTP, abuse controls and rate limits before public signup.
 3. Under Project Settings → JWT Keys verify the current asymmetric key and key ID. The API derives issuer and JWKS from SUPABASE_URL. If provided, SUPABASE_JWKS_URL must equal the project URL followed by /auth/v1/.well-known/jwks.json. For legacy projects review [rotation](https://supabase.com/docs/guides/auth/signing-keys) before changing signing mode. Never import a hosted private key into Silora.
 4. NEXT_PUBLIC_API_URL is your own FastAPI origin, normally http://localhost:8000. FRONTEND_ORIGIN is the exact browser origin, normally http://localhost:3000. Restart both processes. Keep silora_private out of Data API exposed schemas.
-5. For administrative SQL use Connect → direct connection or session pooler with TLS and the database password from your password manager. Only the migration operator needs SQL access. Runtime requests use the Data API with user JWTs.
+5. For administrative SQL use Connect → direct connection or session pooler with TLS and the database password from your password manager. The worker and storage broker each need a dedicated restricted database login. Keep migration credentials separate. See [service identities](railway.md).
 
 ### Review without applying
 

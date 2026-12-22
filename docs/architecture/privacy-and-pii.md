@@ -23,7 +23,7 @@ Business identifiers can identify proprietors. Handle them as sensitive even whe
 
 Detection has false positives and false negatives, especially with handwriting, names, mixed scripts, uncommon account formats and unlabelled digits. Test each entity and language on synthetic positive, negative and adversarial examples. Measure recall, precision and residual leakage after serialization. A known leak blocks release for that route. Human approval is required for uncertain classifications. No external inference is currently enabled.
 
-[Presidio recognizer development](https://microsoft.github.io/presidio/analyzer/adding_recognizers/) · [Provider decision](../decisions/ADR-006-providers.md)
+[Presidio Analyzer and recognizers](https://microsoft.github.io/presidio/analyzer/) · [Provider decision](../decisions/ADR-006-providers.md)
 
 
 ## Phase 5 implementation

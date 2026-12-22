@@ -2,7 +2,7 @@
 
 ## Operating model
 
-Use a modular monolith with a web process and one API. A workspace contains cases, each connecting source documents to facts, transactions, discrepancies, evidence links, events and versioned reports. Human review and deterministic calculations take priority over generated language. [System map](system-design.md) · [Access model](security.md) · [Deployment](../supabase.md).
+Use a modular monolith with a web process and one API. A workspace contains cases, each connecting source documents to facts, transactions, discrepancies, evidence links, events and versioned reports. Human review and deterministic calculations take priority over generated language. [System map](system-design.md) · [Access model](security.md) · [Deployment](../railway.md).
 
 ## Selected and installed
 
@@ -16,22 +16,22 @@ Use a modular monolith with a web process and one API. A workspace contains case
 
 npm lockfiles fix resolved versions. The API pyproject pins direct Python dependencies. Browser tests exercise Next and SSR with a synthetic Auth server. Python tests exercise crypto locally. No hosted compatibility or load certification is implied.
 
-## Specialist decisions
+## Specialist decisions and alternatives
 
 [Implementation matrix, licenses and PowerShell commands](specialist-matrix.md)
 
-Each responsibility has one primary implementation. These selections describe future features. No new runtime or service is enabled by this review.
+The [API manifest](../../services/api/pyproject.toml) records runtime and optional dependencies. The [web manifest](../../apps/web/package.json) records frontend packages.
 
-| Responsibility | Primary implementation | Scope |
-| --- | --- | --- |
-| [Document conversion](document-processing.md) | Docling | Local structure and source mapping. Approve narrow format fallbacks only after a failed fixture |
-| [Privacy](privacy-and-pii.md) | Microsoft Presidio | Local detection and redaction with spaCy and Indian recognizers before external inference |
-| [Tabular processing](transaction-processing.md) | Polars | Normalization, joins, totals and native Parquet |
-| Candidate matching | RapidFuzz | Rank text candidates only. Deterministic Python owns money and decisions |
-| [Evidence paths](evidence-graph.md) | NetworkX | Bounded in-memory traversal of authorized PostgreSQL records |
-| Investigation orchestration | LangGraph | Stateful control flow with explicit checkpoints and review interrupts |
-| [Observability](observability.md) | OpenTelemetry | Trace stages without payloads |
-| Database access | PostgREST | User JWT and publishable key with PostgreSQL RLS. No second ORM |
+| Responsibility | Current implementation |
+| --- | --- |
+| [Document conversion](document-processing.md) | Isolated Docling Parse, PDF rasterization and Tesseract OCR |
+| [Privacy](privacy-and-pii.md) | Local Presidio and spaCy processing with restricted views |
+| [Transaction processing](transaction-processing.md) | Polars for structured data and deterministic Python reconciliation |
+| [Evidence paths](evidence-graph.md) | NetworkX traversal over authorized case data |
+| [Investigations](../decisions/ADR-012-investigation-inference.md) | Bounded LangGraph turns, validated claims and recorded history |
+| [Diagnostics](observability.md) | Request references, restricted diagnostics and operational logs |
+
+The matrix and adoption gates record design alternatives. RapidFuzz and OpenTelemetry are not required direct runtime dependencies.
 
 ## Adoption gates
 
@@ -47,10 +47,10 @@ Each responsibility has one primary implementation. These selections describe fu
 
 Next.js, React, Tailwind, shadcn/ui, React Hook Form, Zod, FastAPI and Pydantic are established permissively licensed projects. TypeScript uses Apache-2.0. PostgreSQL and pgvector use the PostgreSQL License. Supabase combines open-source components with a managed service. Hosting, model inference, model weights and enterprise features have separate terms. Review transitive notices and version-specific licenses at release. In particular PyMuPDF is dual AGPL/commercial, so clear licensing or choose an alternative before shipping it.
 
-LangGraph, Microsoft Agent Framework and Docling are open-source projects with MIT-licensed core code. Benchmark their evolving integrations before pinning. OPA and OpenFGA are Apache-2.0 policy projects with distinct data models. Temporal's open-source server adds a significant operating burden. LiteLLM core and enterprise features require separate review. No uninstalled candidate is asserted to work with this lockfile.
+LangGraph, Microsoft Agent Framework and Docling are open-source projects with MIT-licensed core code. See the API manifest for current pins and review compatibility before upgrades. OPA and OpenFGA are Apache-2.0 policy projects with distinct data models. Temporal's open-source server adds a significant operating burden. LiteLLM core and enterprise features require separate review. No uninstalled candidate is asserted to work with this lockfile.
 
 - [Next.js Proxy](https://nextjs.org/docs/app/api-reference/file-conventions/proxy), [Supabase SSR](https://supabase.com/docs/guides/auth/server-side/nextjs), [JWT rotation](https://supabase.com/docs/guides/auth/signing-keys), [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [Storage permissions](https://supabase.com/docs/guides/storage/security/permissions).
 - [OPA](https://github.com/open-policy-agent/opa), [OpenFGA](https://github.com/openfga/openfga), [pgvector](https://github.com/pgvector/pgvector), [Temporal](https://github.com/temporalio/temporal).
 - [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview), [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/), [Groq SDK](https://github.com/groq/groq-python), [LiteLLM](https://github.com/BerriAI/litellm), [Docling](https://github.com/docling-project/docling), [PyMuPDF](https://github.com/pymupdf/PyMuPDF).
 
-See [ADRs 001–010](../decisions/) for alternatives and revisit conditions.
+See [ADRs 001–014](../decisions/) for alternatives and revisit conditions.
