@@ -76,14 +76,6 @@ See the [system design](docs/architecture/system-design.md) for implementation d
 
 Use Node.js 22, npm and Python 3.12. Follow the [development guide](docs/development.md) to install the two npm projects and the Python environment, configure Supabase and start the web and API processes.
 
-For local development, copy [.env.example](.env.example) to a new root `.env` only if one does not already exist. These local defaults illustrate the two origins.
-
-```dotenv
-NEXT_PUBLIC_API_URL=http://localhost:8000
-FRONTEND_ORIGIN=http://localhost:3000
-APP_ENV=development
-```
-
 Authentication needs a configured [Supabase project](docs/supabase.md). The read-only study also requires sign-in. Document processing needs the [worker and converter](docs/document-worker.md). API health checks can run without hosted credentials.
 
 ## Testing
